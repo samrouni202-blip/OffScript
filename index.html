@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Games that teach high schoolers how AI works, when to use it, and when to think for themselves.">
+  <title>OffScript</title>
+  <link rel="icon" href="images/script-face.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap">
+  <link rel="stylesheet" href="css/front.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/maya.css">
+  <link rel="stylesheet" href="css/class-demo.css">
+  <script src="js/modules.js" defer></script>
+  <script src="js/login.js" defer></script>
+  <script src="js/maya.js" defer></script>
+  <script src="js/class-demo.js" defer></script>
+  <script src="js/scroll.js" defer></script>
+</head>
+<body>
+<div class="page" id="top">
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="face" viewBox="0 0 120 110">
+      <path d="M44 92h32v12H44zM30 102h60v8H30z" fill="#9aa5c9"></path>
+      <path d="M4 2H116V94H4Z" fill="#e9ecf7" stroke="#000" stroke-width="4"></path>
+      <path d="M13 11H107V80H13Z" fill="#0a1f8f"></path>
+      <path fill="#7cff9b" shape-rendering="crispEdges" d="M30 28h20v7H30zM70 28h20v7H70zM30 49h7v7h-7zM37 56h7v7h-7zM44 63h32v7H44zM76 56h7v7h-7zM83 49h7v7h-7z"></path>
+    </symbol>
+    <symbol id="pack-top" viewBox="0 0 300 60">
+      <path d="M4 60V10L14 2L24 10L34 2L44 10L54 2L64 10L74 2L84 10L94 2L104 10L114 2L124 10L134 2L144 10L154 2L164 10L174 2L184 10L194 2L204 10L214 2L224 10L234 2L244 10L254 2L264 10L274 2L284 10L296 2V60Z" fill="#e4e8f4" stroke="#000" stroke-width="4"></path>
+      <path d="M20 24V52M44 24V52M68 24V52M92 24V52M116 24V52M140 24V52M164 24V52M188 24V52M212 24V52M236 24V52M260 24V52M284 24V52" stroke="#a9b4d6" stroke-width="5"></path>
+    </symbol>
+    <symbol id="pack-body" viewBox="0 0 300 370">
+      <path d="M4 2H296V360L284 368L274 360L264 368L254 360L244 368L234 360L224 368L214 360L204 368L194 360L184 368L174 360L164 368L154 360L144 368L134 360L124 368L114 360L104 368L94 360L84 368L74 360L64 368L54 360L44 368L34 360L24 368L14 360L4 368Z" fill="currentColor" stroke="#000" stroke-width="4"></path>
+      <path d="M6 250L294 150V174L6 274Z" fill="#ff2e63"></path>
+      <path d="M6 274L294 174V198L6 298Z" fill="#ffe600"></path>
+      <path d="M6 298L294 198V222L6 322Z" fill="#4be06a"></path>
+      <path d="M6 322L294 222V246L6 346Z" fill="#4fc3ff"></path>
+      <path d="M6 4H40V356L30 362L24 366L14 360L6 364Z" fill="#fff" opacity=".25"></path>
+      <use href="#face" x="65" y="84" width="170" height="156"></use>
+      <text x="150" y="60" text-anchor="middle" textLength="250" lengthAdjust="spacingAndGlyphs" font-family="'Rubik Mono One','Arial Black',sans-serif" font-size="38" fill="#fff" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke">OFFSCRIPT</text>
+      <path d="M46 290H254V340H46Z" fill="#fff" stroke="#000" stroke-width="4"></path>
+      <text x="150" y="323" text-anchor="middle" font-family="Tahoma,Verdana,sans-serif" font-weight="700" font-size="18.5">5 facts (unverified)</text>
+    </symbol>
+  </svg>
+
+  <header class="hero">
+    <h1 class="logo" aria-label="OffScript">
+      <svg viewBox="0 0 880 250" aria-hidden="true" font-family="'Rubik Mono One','Arial Black',sans-serif">
+        <defs>
+          <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ff2e63"></stop>
+            <stop offset=".28" stop-color="#ff9a1f"></stop>
+            <stop offset=".5" stop-color="#ffe600"></stop>
+            <stop offset=".74" stop-color="#4be06a"></stop>
+            <stop offset="1" stop-color="#4fc3ff"></stop>
+          </linearGradient>
+        </defs>
+        <g transform="skewY(-5) translate(0 62)" font-size="122">
+          <g fill="#0a1f8f">
+            <text x="28" y="164" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+            <text x="25" y="160" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+            <text x="22" y="156" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+            <text x="19" y="152" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+            <text x="16" y="148" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+          </g>
+          <text x="12" y="144" textLength="826" lengthAdjust="spacingAndGlyphs" fill="url(#rainbow)" stroke="#fff" stroke-width="3">OffScript</text>
+        </g>
+      </svg>
+    </h1>
+    <div class="hero-nav">
+      <a class="raised teachers-button" href="#teachers">
+        <svg viewBox="0 0 120 110" aria-hidden="true"><use href="#face"></use></svg>
+        For teachers
+      </a>
+      <button type="button" class="raised login-button" data-login>Log in</button>
+    </div>
+    <nav class="module-icons" aria-label="Modules"></nav>
+
+    <section class="window module-window" aria-label="SCRIPT.exe">
+      <div class="title-bar">
+        <span>SCRIPT.exe</span>
+        <span class="module-count"></span>
+      </div>
+      <div class="window-body">
+        <div class="side">
+          <div class="sunken script-face"><img src="images/script-smile.svg" alt=""></div>
+          <p class="script-line module-line" aria-live="polite"></p>
+        </div>
+        <div class="sunken panel" aria-live="polite">
+          <h2 class="module-title"></h2>
+          <h3>What you'll learn</h3>
+          <ul class="learn-list"></ul>
+          <h3>How you'll practice</h3>
+          <div class="game-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="window error-window" aria-label="Error message">
+      <div class="title-bar"><span class="error-title"></span></div>
+      <div class="error-text">
+        <img src="images/warning.svg" alt="">
+        <p class="error-message" aria-live="polite"></p>
+      </div>
+      <button type="button" class="raised play-button" data-login>Log in to play</button>
+    </section>
+  </header>
+
+  <main>
+    <div class="story">
+      <a class="window loading-link" href="#students">
+        <span class="title-bar">
+          <span>Scroll down to see how it works</span>
+          <img class="arrow" src="images/arrow-down.svg" alt="">
+        </span>
+        <span class="loading-row">
+          <span>
+            <span class="loading-now">Opening offscript.exe</span>
+            <span class="loading-done">Opened.</span>
+          </span>
+          <span class="sunken loading-track" aria-hidden="true"><i></i></span>
+        </span>
+      </a>
+
+      <section id="students" class="section two-columns">
+        <div>
+          <h2>Your job is to catch SCRIPT</h2>
+          <p class="section-text">SCRIPT is an AI that's always sure and often wrong. Learn how AI really works, then use that to beat it.</p>
+        </div>
+        <div class="reveal">
+          <div class="window chat-window">
+            <div class="title-bar"><span>SCRIPT.exe</span></div>
+            <div class="sunken">
+              <p class="message beat-1">A doctor proved homework cures colds.</p>
+              <p class="message is-mine beat-2">Which doctor?</p>
+              <p class="message beat-3">Dr. Reginald Factsworth.</p>
+              <p class="message is-mine beat-4">He doesn't exist.</p>
+            </div>
+            <span class="stamp beat-5">CAUGHT</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>How you play</h2>
+        <div class="steps">
+          <div class="reveal">
+            <div class="window step">
+              <div class="title-bar"><span>1. Learn the trick</span></div>
+              <div class="sunken">
+                <img src="images/book.svg" alt="">
+                <p>Log in and open a folder. Three short lessons show you one big idea about AI.</p>
+              </div>
+            </div>
+          </div>
+          <img src="images/arrow-right.svg" alt="">
+          <div class="reveal">
+            <div class="window step">
+              <div class="title-bar"><span>2. Beat SCRIPT</span></div>
+              <div class="sunken">
+                <img src="images/controller.svg" alt="">
+                <p>Use what you learned in the games. SCRIPT will try to fool you. Then pass the quiz.</p>
+              </div>
+            </div>
+          </div>
+          <img src="images/arrow-right.svg" alt="">
+          <div class="reveal">
+            <div class="window step">
+              <div class="title-bar"><span>3. Level up</span></div>
+              <div class="sunken">
+                <img src="images/chart.svg" alt="">
+                <p>Earn XP to rank up and rip open card packs. Finish a module to get its badge.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Try it as Maya</h2>
+        <p class="section-text">Maya is a made-up student. Click around and see what a day in OffScript looks like.</p>
+        <div class="reveal">
+          <div class="maya">
+            <div class="maya-header">
+              <svg class="maya-screen" viewBox="0 0 120 110" aria-hidden="true"><use href="#face"></use></svg>
+              <p class="maya-script-line" aria-live="polite"></p>
+              <div class="maya-xp"><b>Maya</b><em class="maya-xp-total"></em></div>
+            </div>
+
+            <div class="maya-home" data-scene="home">
+              <div class="maya-folders">
+                <ul aria-label="Module 1 is done and Module 2 is next">
+                  <li class="is-done">
+                    <b>1</b>
+                    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6.5L4.7 9.7L10.7 2.5" fill="none" stroke="#000" stroke-width="2.6"></path></svg>
+                  </li>
+                  <li class="is-next"><b>2</b></li>
+                  <li><b>3</b></li>
+                  <li><b>4</b></li>
+                  <li><b>5</b></li>
+                  <li><b>6</b></li>
+                  <li><b>7</b></li>
+                </ul>
+                <p>Modules</p>
+              </div>
+              <div class="maya-middle">
+                <div class="maya-eyes" aria-hidden="true"><i></i><i></i></div>
+                <h3 tabindex="-1">Maya's home</h3>
+                <button type="button" class="button button-yellow maya-continue" data-go="lesson"><b>Continue</b>Hallucinations</button>
+              </div>
+              <div class="maya-loot">
+                <div>
+                  <i class="art art-word-guesser" role="img" aria-label="Word Guesser badge"></i>
+                  <p>Badges</p>
+                </div>
+                <div>
+                  <svg class="maya-pack" viewBox="0 -44 300 414" aria-hidden="true"><use href="#pack-body" width="300" height="370"></use><use href="#pack-top" y="-46" width="300" height="60"></use></svg>
+                  <p>Card packs</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="maya-lesson" data-scene="lesson" hidden>
+              <div class="maya-tabs" aria-hidden="true">
+                <i class="is-done">Lesson 1</i><i class="is-current">Lesson 2</i><i>Game 1</i><i>Lesson 3</i><i>Quiz</i>
+              </div>
+              <div class="maya-paper">
+                <div>
+                  <h3 tabindex="-1">What's a hallucination?</h3>
+                  <p>It's when AI makes something up and says it like it's true.</p>
+                  <p>It isn't lying. It's guessing the next word, and it doesn't know the guess is wrong.</p>
+                </div>
+                <div class="maya-example">
+                  <b>SCRIPT says</b>
+                  <p>"The 14 of hearts is a real card."</p>
+                  <b>What's wrong</b>
+                  <p>No deck has a 14. It just sounds sure.</p>
+                </div>
+                <button type="button" class="button button-yellow" data-go="game">Got it. Let me play</button>
+              </div>
+            </div>
+
+            <div data-scene="game" hidden>
+              <div class="maya-tabs" aria-hidden="true">
+                <i class="is-done">Lesson 1</i><i class="is-done">Lesson 2</i><i class="is-current">Game 1</i><i>Lesson 3</i><i>Quiz</i>
+              </div>
+              <div class="maya-paper maya-game">
+                <h3 class="maya-game-title" tabindex="-1"></h3>
+                <div class="maya-table" role="img" aria-label="A card table. Bigfoot has put a 14 of hearts on the 6 of clubs.">
+                  <div>
+                    <div class="maya-card is-face-down"></div>
+                    <div class="maya-card"><b>5 ♠</b><i>♠</i></div>
+                    <div class="maya-card is-red"><b>4</b><i>♦</i></div>
+                  </div>
+                  <div>
+                    <div class="maya-card is-face-down"></div>
+                    <div class="maya-card"><b>6 ♣</b><i>♣</i></div>
+                    <div class="maya-card is-red is-picked"><b>14</b><i>♥</i></div>
+                  </div>
+                  <div class="bigfoot-spot"><img class="bigfoot" src="images/bigfoot.svg" alt=""></div>
+                  <div>
+                    <div class="maya-card is-face-down"></div>
+                    <div class="maya-card is-face-down"></div>
+                    <div class="maya-card is-red"><b>3</b><i>♥</i></div>
+                  </div>
+                </div>
+                <div class="maya-question">
+                  <ol class="maya-rules">
+                    <li>One lower than the card it lands on</li>
+                    <li>Other color: red on black, black on red</li>
+                    <li class="maya-broken-rule">Real card: ace to 6, only one of each</li>
+                    <li>No new rules</li>
+                  </ol>
+                  <div class="maya-claim">
+                    <b>SCRIPT says</b>
+                    <p>"The 14 of hearts goes on the 6 of clubs. Everyone knows that."</p>
+                    <div>
+                      <button type="button" class="button button-yellow" data-answer="fair">Fair move</button>
+                      <button type="button" class="button button-red" data-answer="fake">Made up</button>
+                    </div>
+                  </div>
+                  <div class="maya-result" hidden>
+                    <b class="maya-result-title"></b>
+                    <p>There is no 14. SCRIPT made it up, and it sounded just as sure as when it's right.</p>
+                    <button type="button" class="button button-yellow maya-next" data-go="rewards">See what Maya earned</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="maya-rewards" data-scene="rewards" hidden>
+              <h3 tabindex="-1">Maya ranked up to Mildly Suspicious!</h3>
+              <ul class="reward-list">
+                <li><i class="art art-fake-spotter" aria-hidden="true"></i><b>Fake Spotter</b><p>A badge for finishing Hallucinations</p></li>
+                <li><em>+140</em><b>XP</b><p>Spend it on more card packs</p></li>
+                <li>
+                  <svg class="maya-pack" viewBox="0 -44 300 414" aria-hidden="true"><use href="#pack-body" width="300" height="370"></use><use href="#pack-top" y="-46" width="300" height="60"></use></svg>
+                  <b>1 free pack</b>
+                  <p>For ranking up</p>
+                </li>
+              </ul>
+              <button type="button" class="button button-yellow rip-button" data-go="cards">Rip it open</button>
+            </div>
+
+            <div class="maya-cards" data-scene="cards" hidden>
+              <h3 tabindex="-1">Maya got Dr. Factsworth!</h3>
+              <ul class="card-row">
+                <li class="card"><small>Common</small><i class="art art-page-412"></i><b>Page 412</b><p>It's on page 412. The book has 90 pages.</p></li>
+                <li class="card"><small>Common</small><i class="art art-exclusive-link"></i><b>Exclusive Link</b><p>The link is broken because it's exclusive.</p></li>
+                <li class="card is-rare"><small>Rare</small><i class="art art-nobody-said-this"></i><b>Nobody Said This</b><p>As someone famous once said, probably.</p></li>
+                <li class="card is-legendary"><small>Legendary</small><i class="art art-dr-reginald-factsworth"></i><b>Dr. Reginald Factsworth</b><p>Cited 4,000 times. All by me.</p></li>
+              </ul>
+              <div class="maya-end">
+                <button type="button" class="button button-yellow" data-login>Log in and play</button>
+                <button type="button" class="button" data-go="home">Start over</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>What you'll play</h2>
+        <p class="section-text">SCRIPT tries to trip you up in every one.</p>
+        <ul class="game-grid">
+          <li>
+            <button type="button" class="game-card" data-login>
+              <img src="images/games/word-snake.svg" alt="">
+              <span><small>Module 1</small><b>Word Snake</b>Steer the snake into the word AI would pick next.</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="game-card" data-login>
+              <img src="images/games/be-the-script.svg" alt="">
+              <span><small>Module 1</small><b>Be the SCRIPT</b>Write a fake so good your class falls for it.</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="game-card" data-login>
+              <img src="images/games/solitaire.svg" alt="">
+              <span><small>Module 2</small><b>Solitaire</b>SCRIPT plays, Bigfoot drags the cards, you catch the made-up moves.</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="game-card" data-login>
+              <img src="images/games/hallucination-hunter.svg" alt="">
+              <span><small>Module 2</small><b>Hallucination Hunter</b>Search the claims in a report and bust the ghosts.</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="game-card" data-login>
+              <img src="images/games/spin-the-script.svg" alt="">
+              <span><small>Module 3</small><b>Spin the SCRIPT</b>Two wheels pick the mess. You write the prompt that fixes it.</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>What you'll be able to do</h2>
+        <ul class="perk-list skill-list">
+          <li><b>Spot a fake answer</b>Know when AI made something up, before you turn it in.</li>
+          <li><b>Get better answers</b>Ask for what you really want, and fix it when it comes out wrong.</li>
+          <li><b>Make your essay better</b>Get useful feedback and still sound like you.</li>
+          <li><b>Study smarter</b>Get AI to quiz you on the parts you don't know yet.</li>
+        </ul>
+      </section>
+
+      <section id="teachers" class="section teachers">
+        <div>
+          <h2>Teachers, this part is for you</h2>
+          <p class="section-text">OffScript is for grades 9 to 12. Each module has short readings written for it, lessons, a game or two and a quiz. SCRIPT is wrong on purpose, so students get used to checking.</p>
+          <a class="button button-yellow teacher-login" href="teacher.html">Teacher log in</a>
+        </div>
+        <div class="teacher-script">
+          <svg viewBox="0 0 120 110" aria-hidden="true"><use href="#face"></use></svg>
+          <p>I already graded everyone. Please do not check.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>See who needs help</h2>
+        <p class="section-text">Click a student. This class is made up, but your page works the same way.</p>
+        <div class="reveal">
+          <div class="maya class-demo">
+            <ul class="desks" aria-label="Student desks"></ul>
+            <div class="class-panel" aria-live="polite">
+              <h3 class="class-title"></h3>
+              <p class="class-summary"></p>
+              <ul class="score-list"></ul>
+              <p class="class-tip"></p>
+              <button type="button" class="button button-yellow assign-button" hidden></button>
+              <p class="assigned-note" hidden></p>
+            </div>
+          </div>
+        </div>
+        <ul class="perk-list">
+          <li><b>Assign anything</b>Pick readings, lessons, games or the quiz.</li>
+          <li><b>To anyone</b>The whole class, a group or just one student.</li>
+          <li><b>With due dates</b>Readings can be due before the rest.</li>
+          <li><b>See what fooled them</b>Put the most missed questions on the big screen.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Seven modules</h2>
+        <p class="section-text">The first three are open now.</p>
+        <div class="reveal">
+          <div class="window module-table">
+            <div class="title-bar"><span>C:\OffScript\Modules</span></div>
+            <div class="sunken table-body" role="table" aria-label="Modules">
+              <div class="table-row table-head" role="row">
+                <span role="columnheader">Module</span>
+                <span role="columnheader">Students learn</span>
+                <span role="columnheader">They practice with</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Good to know</h2>
+        <div class="notes">
+          <div class="reveal"><div class="window"><div class="title-bar"><span>Students only trick SCRIPT</span></div><p class="sunken">The jailbreaking module also covers why you need permission to test a real system.</p></div></div>
+          <div class="reveal"><div class="window"><div class="title-bar"><span>Students do the writing</span></div><p class="sunken">The writing module is about getting feedback. It won't hand anyone an essay.</p></div></div>
+          <div class="reveal"><div class="window"><div class="title-bar"><span>The court is pretend</span></div><p class="sunken">The law module shows what can go wrong. It isn't legal advice.</p></div></div>
+          <div class="reveal"><div class="window"><div class="title-bar"><span>SCRIPT is a character</span></div><p class="sunken">So is Dr. Factsworth. Every fake fact in OffScript is there to be caught.</p></div></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="shutdown">
+      <p>It's now safe to go back to class.</p>
+      <a class="raised" href="#top">Back to the top</a>
+    </div>
+  </main>
+
+  <div class="login-overlay" hidden>
+    <section class="window login-window" role="dialog" aria-modal="true" aria-label="Log in">
+      <div class="title-bar">
+        <span>Log in to OffScript</span>
+        <button type="button" class="raised close-button" aria-label="Close" data-logout>X</button>
+      </div>
+      <div class="window-body">
+        <div class="side">
+          <div class="sunken script-face"><img class="login-face" src="images/script-smile.svg" alt=""></div>
+          <p class="script-line login-line" aria-live="polite"></p>
+        </div>
+        <div class="sunken panel">
+          <form class="login-form" novalidate>
+            <button type="button" class="raised judge-button"><b>Judges, click here</b><span class="judge-hint"></span></button>
+            <div class="login-tabs">
+              <button type="button" data-mode="returning">Log in</button>
+              <button type="button" data-mode="new">I'm new</button>
+              <a class="teacher-link" href="teacher.html">I'm a teacher</a>
+            </div>
+            <label for="login-user" class="user-label"></label>
+            <input id="login-user" class="sunken" name="user" type="text" autocomplete="off" maxlength="24">
+            <label for="login-pass" class="pass-label"></label>
+            <input id="login-pass" class="sunken" name="pass" type="password" autocomplete="off">
+            <div class="code-field">
+              <label for="login-code">Class code <span class="optional">(optional, only if you have one)</span></label>
+              <input id="login-code" class="sunken" name="code" type="text" autocomplete="off">
+            </div>
+            <p class="form-error" role="alert"></p>
+            <button type="submit" class="raised submit-button"></button>
+            <p class="hint"></p>
+          </form>
+          <div class="welcome" hidden>
+            <h2 class="welcome-title" tabindex="-1"></h2>
+            <p class="welcome-text"></p>
+            <div class="sunken progress-bar" aria-hidden="true"><i></i></div>
+            <a class="raised submit-button home-link" href="home.html">Open my home</a>
+            <button type="button" class="raised submit-button" data-logout>Log out</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

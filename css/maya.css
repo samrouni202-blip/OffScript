@@ -1,0 +1,857 @@
+.maya {
+  margin-top: 44px;
+  padding: 22px 26px 30px;
+  border: 4px solid #000;
+  background: var(--teal) repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.05) 0 5px, transparent 5px 10px);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.4);
+}
+
+.page .maya h3 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.15;
+  outline: 0;
+}
+
+.maya ul,
+.maya ol {
+  list-style: none;
+}
+
+.maya i,
+.maya em {
+  font-style: normal;
+}
+
+.maya-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.maya-screen {
+  flex: none;
+  width: 92px;
+}
+
+.page .maya-script-line {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 10px 20px;
+  border: 4px solid #000;
+  background: var(--blue);
+  color: var(--screen-green);
+  font-size: 20px;
+}
+
+.maya-script-line::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  width: 16px;
+  height: 20px;
+  margin-top: -10px;
+  border: 4px solid #000;
+  border-right: 0;
+  background: var(--blue);
+}
+
+.maya-xp {
+  flex: none;
+  color: #fff;
+  text-align: right;
+  font-size: 18px;
+}
+
+.maya-xp b,
+.maya-xp em {
+  display: block;
+}
+
+.maya-xp b {
+  font-size: 22px;
+}
+
+.maya-home {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 220px;
+  gap: 40px;
+  align-items: center;
+  min-height: 512px;
+}
+
+.maya-folders ul {
+  display: flex;
+  flex-direction: column;
+}
+
+.maya-folders li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 66px;
+  margin-top: -10px;
+  padding: 0 18px;
+  border: 4px solid #000;
+  background: #a9b4c2;
+  font-size: 28px;
+}
+
+.maya-folders li::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: -12px;
+  width: 76px;
+  height: 12px;
+  border: 4px solid #000;
+  border-bottom: 0;
+  background: inherit;
+}
+
+.maya-folders li svg {
+  width: 34px;
+}
+
+.maya-folders .is-done {
+  background: #4be06a;
+}
+
+.maya-folders .is-next {
+  left: 18px;
+  background: var(--yellow);
+}
+
+.page .maya-folders p,
+.page .maya-loot p {
+  margin-top: 10px;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.maya-middle {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+
+.maya-eyes {
+  display: flex;
+  gap: 44px;
+}
+
+.maya-eyes i {
+  position: relative;
+  width: 150px;
+  height: 134px;
+  border: 5px solid #000;
+  background: var(--screen-green);
+}
+
+.maya-eyes i::before {
+  content: '';
+  position: absolute;
+  left: 42px;
+  top: 34px;
+  width: 58px;
+  height: 58px;
+  background: var(--blue);
+}
+
+.maya-eyes i::after {
+  content: '';
+  position: absolute;
+  left: 51px;
+  top: 43px;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+}
+
+.page .maya-middle h3 {
+  color: #fff;
+  font-size: 28px;
+}
+
+.page .maya-continue {
+  flex-direction: column;
+  gap: 6px;
+  width: min(400px, 100%);
+  min-height: 150px;
+  border-width: 5px;
+  box-shadow: 0 8px 0 #000;
+  font-size: 22px;
+}
+
+.maya-continue b {
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+.maya-loot {
+  display: grid;
+  gap: 22px;
+  justify-items: center;
+}
+
+.maya-loot i {
+  display: block;
+  width: 104px;
+  height: 104px;
+  margin: auto;
+}
+
+.maya-pack {
+  width: 132px;
+  color: var(--blue);
+  transform: rotate(-5deg);
+  overflow: visible;
+}
+
+.maya-loot .maya-pack {
+  margin: auto;
+}
+
+.art {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  image-rendering: pixelated;
+}
+
+.art-word-guesser {
+  background-image: url('../images/badges/word-guesser.svg');
+}
+
+.art-fake-spotter {
+  background-image: url('../images/badges/fake-spotter.svg');
+}
+
+.art-page-412 {
+  background-image: url('../images/cards/page-412.svg');
+}
+
+.art-exclusive-link {
+  background-image: url('../images/cards/exclusive-link.svg');
+}
+
+.art-nobody-said-this {
+  background-image: url('../images/cards/nobody-said-this.svg');
+}
+
+.art-dr-reginald-factsworth {
+  background-image: url('../images/cards/dr-reginald-factsworth.svg');
+}
+
+.maya-tabs {
+  display: flex;
+  gap: 6px;
+  padding-left: 4px;
+}
+
+.maya-tabs i {
+  padding: 9px 14px;
+  border: 4px solid #000;
+  border-bottom: 0;
+  background: #a9b4c2;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.maya-tabs .is-done {
+  background: #4be06a;
+}
+
+.maya-tabs .is-current {
+  background: var(--yellow);
+}
+
+.maya-paper {
+  min-height: 466px;
+  padding: 28px 30px;
+  border: 4px solid #000;
+  background: #fff;
+  box-shadow: inset 0 0 0 9px var(--yellow), inset 0 0 0 12px #000;
+}
+
+.maya-lesson .maya-paper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  grid-template-rows: 1fr auto;
+  gap: 24px 40px;
+  align-items: center;
+  padding: 40px 44px;
+}
+
+.page .maya-lesson .maya-paper > div > p {
+  margin-top: 16px;
+  font-size: 22px;
+  line-height: 1.45;
+}
+
+.maya-example {
+  padding: 22px 24px;
+  border: 3px solid #000;
+  background: #e7edff;
+}
+
+.page .maya-example p {
+  margin: 4px 0 0 !important;
+}
+
+.page .maya-example p + b {
+  display: block;
+  margin-top: 16px;
+}
+
+.maya-lesson .button {
+  grid-column: 2;
+  justify-self: end;
+}
+
+.maya-game {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px 22px;
+}
+
+.page .maya-game h3 {
+  grid-column: 1/-1;
+  font-size: 25px;
+}
+
+.maya-table {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 18px;
+  border: 3px solid #000;
+  background: #0a7a3c;
+}
+
+.maya-card {
+  position: relative;
+  height: 150px;
+  max-width: 118px;
+  margin: 0 auto;
+  padding: 4px 10px;
+  border: 3px solid #000;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 25px;
+  line-height: 1.1;
+}
+
+.maya-card + .maya-card {
+  margin-top: -112px;
+}
+
+.is-face-down + .maya-card {
+  margin-top: -134px;
+}
+
+.is-face-down {
+  background: repeating-linear-gradient(135deg, var(--blue) 0 6px, #2c4bd0 6px 12px);
+}
+
+.maya-card i {
+  position: absolute;
+  right: 9px;
+  bottom: 8px;
+  font-size: 42px;
+  line-height: 1;
+}
+
+.is-red {
+  color: #c4001a;
+}
+
+.is-picked {
+  background: #fff0a0;
+  outline: 4px solid var(--yellow);
+}
+
+.bigfoot-spot {
+  display: grid;
+  align-items: center;
+}
+
+.bigfoot {
+  width: 100%;
+  max-width: 150px;
+  margin-left: -26px;
+}
+
+.maya-question {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.maya-rules {
+  margin: 0;
+  padding: 12px 14px;
+  border: 3px solid #000;
+  background: #fff3a6;
+  counter-reset: r;
+}
+
+.maya-rules li {
+  display: flex;
+  gap: 10px;
+  padding: 4px 6px;
+  font-size: 16px;
+  line-height: 1.25;
+  counter-increment: r;
+}
+
+.maya-rules li::before {
+  content: counter(r);
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #000;
+  background: #fff;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.maya-rules .is-broken {
+  background: #ff9a8c;
+  font-weight: 700;
+}
+
+.maya-claim,
+.maya-result {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 3px solid #000;
+}
+
+.maya-claim {
+  background: var(--blue);
+  color: var(--screen-green);
+}
+
+.maya-result {
+  background: #e2fbe6;
+}
+
+.maya-result.is-wrong {
+  background: #ffe3de;
+}
+
+.maya-claim > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.page .maya-claim .button {
+  padding: 4px 8px;
+}
+
+.maya-result b {
+  font-size: 21px;
+}
+
+.maya-rewards,
+.maya-cards {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 26px;
+  min-height: 512px;
+}
+
+.page .maya-rewards h3,
+.page .maya-cards h3 {
+  color: #fff;
+  font-size: 40px;
+  text-align: center;
+}
+
+.reward-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 250px));
+  gap: 20px;
+}
+
+.reward-list li {
+  display: grid;
+  grid-template-rows: 140px auto 1fr;
+  justify-items: center;
+  align-items: center;
+  gap: 4px;
+  padding: 20px 14px;
+  border: 4px solid #000;
+  background: #fff;
+  text-align: center;
+}
+
+.reward-list i {
+  width: 124px;
+  height: 124px;
+}
+
+.reward-list .maya-pack {
+  width: 94px;
+}
+
+.reward-list em {
+  color: var(--blue);
+  font-size: 58px;
+  font-weight: 700;
+}
+
+.reward-list b {
+  font-size: 22px;
+}
+
+.reward-list p {
+  align-self: start;
+  font-size: 17px;
+}
+
+.page .rip-button {
+  min-height: 66px;
+  padding: 0 48px;
+  font-size: 26px;
+}
+
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 210px));
+  gap: 18px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border: 4px solid #000;
+  border-radius: 12px;
+  background: #e3e6ea;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.is-rare {
+  background: #b9f0ea;
+}
+
+.is-legendary {
+  background: linear-gradient(135deg, #ff8fab, #ffd08a 28%, #fff6a0 50%, #a5f0b5 74%, #a9e1ff);
+  outline: 4px solid #fff;
+}
+
+.card small {
+  font-size: 15px;
+}
+
+.card i {
+  height: 120px;
+  margin: 6px 0 10px;
+  border: 3px solid #000;
+  background-color: #7ccbff;
+  background-size: auto 82%;
+}
+
+.card b {
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.page .card p {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.maya-end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.bigfoot {
+  height: auto;
+}
+
+@media (max-width: 1100px) {
+  .maya-home {
+    grid-template-columns: 150px minmax(0, 1fr) 150px;
+    gap: 22px;
+  }
+
+  .maya-eyes {
+    gap: 20px;
+  }
+
+  .maya-eyes i {
+    width: 110px;
+    height: 98px;
+  }
+
+  .maya-eyes i::before {
+    left: 28px;
+    top: 22px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .maya-eyes i::after {
+    left: 34px;
+    top: 28px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .maya-game,
+  .maya-lesson .maya-paper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .maya-lesson .button {
+    grid-column: 1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 760px) {
+  .maya {
+    padding: 14px 12px 20px;
+  }
+
+  .maya-header {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-bottom: 18px;
+  }
+
+  .maya-screen {
+    width: 64px;
+  }
+
+  .page .maya-script-line {
+    font-size: 17px;
+    padding: 8px 12px;
+  }
+
+  .maya-xp {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .page .maya h3 {
+    font-size: 25px;
+  }
+
+  .maya-home {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 22px 14px;
+    min-height: 0;
+  }
+
+  .maya-middle {
+    grid-column: 1/-1;
+    order: -1;
+    gap: 14px;
+  }
+
+  .page .maya-continue {
+    min-height: 112px;
+  }
+
+  .maya-continue b {
+    font-size: 34px;
+  }
+
+  .maya-folders li {
+    height: 44px;
+    font-size: 20px;
+  }
+
+  .maya-folders li svg {
+    width: 22px;
+  }
+
+  .maya-loot .maya-pack {
+    width: 96px;
+  }
+
+  .maya-loot i {
+    width: 80px;
+    height: 80px;
+  }
+
+  .maya-tabs i {
+    padding: 6px;
+    font-size: 13px;
+    border-width: 3px;
+  }
+
+  .maya-paper,
+  .maya-lesson .maya-paper {
+    min-height: 0;
+    padding: 24px 20px;
+  }
+
+  .maya-lesson .maya-paper {
+    grid-template-rows: none;
+  }
+
+  .page .maya-lesson .maya-paper > div > p {
+    font-size: 19px;
+  }
+
+  .maya-table {
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .maya-card {
+    height: 98px;
+    padding: 2px 5px;
+    font-size: 18px;
+  }
+
+  .maya-card + .maya-card {
+    margin-top: -72px;
+  }
+
+  .is-face-down + .maya-card {
+    margin-top: -88px;
+  }
+
+  .maya-card i {
+    right: 4px;
+    font-size: 26px;
+  }
+
+  .bigfoot {
+    margin-left: -8px;
+  }
+
+  .maya-rewards,
+  .maya-cards {
+    min-height: 0;
+  }
+
+  .page .maya-rewards h3,
+  .page .maya-cards h3 {
+    font-size: 28px;
+  }
+
+  .reward-list {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 10px;
+  }
+
+  .reward-list li {
+    grid-template: auto 1fr / 92px minmax(0, 1fr);
+    gap: 0 14px;
+    padding: 10px 14px;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .reward-list li > :first-child {
+    grid-row: 1/3;
+    justify-self: center;
+  }
+
+  .reward-list i {
+    width: 76px;
+    height: 76px;
+  }
+
+  .reward-list .maya-pack {
+    width: 56px;
+  }
+
+  .reward-list em {
+    font-size: 32px;
+  }
+
+  .reward-list b {
+    align-self: end;
+  }
+
+  .card-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    padding: 8px;
+  }
+
+  .card i {
+    height: 90px;
+  }
+
+  .card b {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .maya-rewards .maya-pack {
+    animation: sway 1.2s steps(5) infinite alternate;
+  }
+
+  .card {
+    animation: deal 0.35s steps(6) both;
+  }
+
+  .card:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .card:nth-child(3) {
+    animation-delay: 0.24s;
+  }
+
+  .card:nth-child(4) {
+    animation-delay: 0.36s;
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-6deg);
+  }
+
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(60px) rotate(8deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,201 @@
+.page .class-demo button:focus-visible {
+  outline: 4px solid #1f6bff;
+  outline-offset: 2px;
+}
+
+.class-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 460px;
+  gap: 30px;
+  align-items: stretch;
+  padding: 28px 28px 34px;
+}
+
+.desks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-content: space-evenly;
+}
+
+.page .desks button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 12px 4px 8px;
+  border: 3px solid transparent;
+  background: none;
+  color: #fff;
+  text-align: center;
+}
+
+.page .desks button:hover {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.page .desks .is-active {
+  border-color: #000;
+  background: var(--blue) !important;
+}
+
+.desks svg {
+  width: 100px;
+  margin: 0 auto 6px;
+}
+
+.desks b,
+.desks small {
+  display: block;
+}
+
+.desks b {
+  font-size: 19px;
+}
+
+.desks small {
+  font-size: 16px;
+}
+
+.help-flag {
+  position: absolute;
+  right: 16px;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border: 3px solid #000;
+  background: #ff5fa8;
+  color: #000;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.class-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 430px;
+  padding: 24px 26px;
+  border: 4px solid #000;
+  background: #fff;
+}
+
+.page .class-panel p {
+  margin-top: 6px;
+}
+
+.score-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  margin: 10px 0 !important;
+}
+
+.score-list li {
+  display: grid;
+  grid-template-columns: 138px minmax(0, 1fr) 70px;
+  gap: 12px;
+  align-items: center;
+  min-height: 42px;
+}
+
+.score-list b {
+  font-size: 17px;
+}
+
+.score-list em {
+  font-weight: 700;
+  text-align: right;
+}
+
+.score-bar {
+  height: 18px;
+  background: #e3e6ea;
+}
+
+.score-bar i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+}
+
+.page .class-tip {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 3px solid #000;
+  background: #fff3a6;
+  font-size: 17px;
+}
+
+.page .assigned-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 3px solid #000;
+  background: #a8f0b6;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .class-demo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .class-demo {
+    gap: 16px;
+  }
+
+  .desks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .desks svg {
+    width: 62px;
+  }
+
+  .desks b {
+    font-size: 16px;
+  }
+
+  .desks small {
+    font-size: 14px;
+  }
+
+  .page .desks button {
+    padding: 10px 0 6px;
+  }
+
+  .help-flag {
+    right: 2px;
+    top: 0;
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .class-panel {
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .score-list li {
+    grid-template-columns: 112px minmax(0, 1fr) 62px;
+    gap: 8px;
+  }
+
+  .score-list b {
+    font-size: 15px;
+  }
+
+  .class-demo {
+    padding: 14px 12px 20px;
+  }
+}
