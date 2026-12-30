@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 88" width="160" height="88" shape-rendering="crispEdges" font-family="Tahoma,Verdana,sans-serif">
+  <style>@media (prefers-reduced-motion: no-preference) { .wheel-one { animation: spin 6s steps(48) infinite; } .wheel-two { animation: spin 9s steps(72) infinite reverse; } } @keyframes spin { to { transform: rotate(360deg); } }</style>
+  <path fill="#0A1F8F" d="M0 0h160v88h-160z"/>
+  <path fill="#FF5FA8" d="M3 3h4v4h-4z"/>
+  <path fill="#FFE600" d="M3 81h4v4h-4z"/>
+  <path fill="#FFE600" d="M13 3h4v4h-4z"/>
+  <path fill="#FF5FA8" d="M13 81h4v4h-4z"/>
+  <path fill="#FF5FA8" d="M23 3h4v4h-4z"/>
+  <path fill="#FFE600" d="M23 81h4v4h-4z"/>
+  <path fill="#FFE600" d="M33 3h4v4h-4z"/>
+  <path fill="#FF5FA8" d="M33 81h4v4h-4z"/>
+  <path fill="#FF5FA8" d="M43 3h4v4h-4z"/>
+  <path fill="#FFE600" d="M43 81h4v4h-4z"/>
+  <path fill="#FFE600" d="M53 3h4v4h-4z"/>
+  <path fill="#FF5FA8" d="M53 81h4v4h-4z"/>
+  <path fill="#FF5FA8" d="M63 3h4v4h-4z"/>
+  <path fill="#FFE600" d="M63 81h4v4h-4z"/>
+  <path fill="#FFE600" d="M73 3h4v4h-4z"/>
+  <path fill="#FF5FA8" d="M73 81h4v4h-4z"/>
+  <path fill="#FF5FA8" d="M83 3h4v4h-4z"/>
+  <path fill="#FFE600" d="M83 81h4v4h-4z"/>
+  <path fill="#FFE600" d="M93 3h4v4h-4z"/>
+  <path fill="#FF5FA8" d="M93 81h4v4h-4z"/>
+  <path fill="#FF5FA8" d="M103 3h4v4h-4z"/>
+  <path fill="#FFE600" d="M103 81h4v4h-4z"/>
+  <path fill="#FFE600" d="M113 3h4v4h-4z"/>
+  <path fill="#FF5FA8" d="M113 81h4v4h-4z"/>
+  <path fill="#FF5FA8" d="M123 3h4v4h-4z"/>
+  <path fill="#FFE600" d="M123 81h4v4h-4z"/>
+  <path fill="#FFE600" d="M133 3h4v4h-4z"/>
+  <path fill="#FF5FA8" d="M133 81h4v4h-4z"/>
+  <path fill="#FF5FA8" d="M143 3h4v4h-4z"/>
+  <path fill="#FFE600" d="M143 81h4v4h-4z"/>
+  <path fill="#FFE600" d="M153 3h4v4h-4z"/>
+  <path fill="#FF5FA8" d="M153 81h4v4h-4z"/>
+  <g shape-rendering="auto">
+  <g class="wheel-one" style="transform-origin:44px 46px">
+  <path fill="#FF2E63" stroke="#000" stroke-width="1.5" d="M44 46L72 46.0A28 28 0 0 1 58 70.2Z"/>
+  <path fill="#FF9A1F" stroke="#000" stroke-width="1.5" d="M44 46L58 70.2A28 28 0 0 1 30 70.2Z"/>
+  <path fill="#FFE600" stroke="#000" stroke-width="1.5" d="M44 46L30 70.2A28 28 0 0 1 16 46.0Z"/>
+  <path fill="#4BE06A" stroke="#000" stroke-width="1.5" d="M44 46L16 46.0A28 28 0 0 1 30 21.8Z"/>
+  <path fill="#4FC3FF" stroke="#000" stroke-width="1.5" d="M44 46L30 21.8A28 28 0 0 1 58 21.8Z"/>
+  <path fill="#C3A1FF" stroke="#000" stroke-width="1.5" d="M44 46L58 21.8A28 28 0 0 1 72 46.0Z"/>
+  </g>
+  <circle cx="44" cy="46" r="6" fill="#FFF" stroke="#000" stroke-width="2"/>
+  </g>
+  <path d="M38 11h12l-6 11z" fill="#FFE600" stroke="#000" stroke-width="1.5"/>
+  <g shape-rendering="auto">
+  <g class="wheel-two" style="transform-origin:116px 46px">
+  <path fill="#4BE06A" stroke="#000" stroke-width="1.5" d="M116 46L144 46.0A28 28 0 0 1 130 70.2Z"/>
+  <path fill="#4FC3FF" stroke="#000" stroke-width="1.5" d="M116 46L130 70.2A28 28 0 0 1 102 70.2Z"/>
+  <path fill="#C3A1FF" stroke="#000" stroke-width="1.5" d="M116 46L102 70.2A28 28 0 0 1 88 46.0Z"/>
+  <path fill="#FF2E63" stroke="#000" stroke-width="1.5" d="M116 46L88 46.0A28 28 0 0 1 102 21.8Z"/>
+  <path fill="#FF9A1F" stroke="#000" stroke-width="1.5" d="M116 46L102 21.8A28 28 0 0 1 130 21.8Z"/>
+  <path fill="#FFE600" stroke="#000" stroke-width="1.5" d="M116 46L130 21.8A28 28 0 0 1 144 46.0Z"/>
+  </g>
+  <circle cx="116" cy="46" r="6" fill="#FFF" stroke="#000" stroke-width="2"/>
+  </g>
+  <path d="M110 11h12l-6 11z" fill="#FFE600" stroke="#000" stroke-width="1.5"/>
+  <text x="80" y="53" font-size="22" font-weight="700" text-anchor="middle" fill="#FFF">+</text>
+</svg>

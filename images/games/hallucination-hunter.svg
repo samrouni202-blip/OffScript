@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 88" width="160" height="88" shape-rendering="crispEdges" font-family="Tahoma,Verdana,sans-serif">
+  <style>@media (prefers-reduced-motion: no-preference) { .ghost { animation: float 1.6s steps(6) infinite alternate; } } @keyframes float { from { transform: translateY(5px); } to { transform: translateY(-9px); } }</style>
+  <path fill="#1B1147" d="M0 0h160v88h-160z"/>
+  <path fill="#FFE600" d="M10 8h2v2h-2z"/>
+  <path fill="#FFE600" d="M40 14h2v2h-2z"/>
+  <path fill="#FFE600" d="M148 10h2v2h-2z"/>
+  <path fill="#FFE600" d="M130 26h2v2h-2z"/>
+  <path fill="#FFE600" d="M8 50h2v2h-2z"/>
+  <path fill="#FFE600" d="M150 60h2v2h-2z"/>
+  <path fill="#FFF" stroke="#000" stroke-width="2" d="M26 12h66v70h-66z"/>
+  <text x="32" y="23" font-size="9" font-weight="700" text-anchor="start" fill="#000">Report</text>
+  <path fill="#A9B4C2" d="M32 30h52v3h-52z"/>
+  <path fill="#A9B4C2" d="M32 37h44v3h-44z"/>
+  <path fill="#A9B4C2" d="M32 51h52v3h-52z"/>
+  <path fill="#A9B4C2" d="M32 58h36v3h-36z"/>
+  <path fill="#A9B4C2" d="M32 72h50v3h-50z"/>
+  <path fill="#FF9A8C" d="M32 43h54v6h-54z"/>
+  <g class="ghost">
+  <g transform="translate(76 30)">
+  <path fill="#FFF" d="M6 0h18v3h-18z"/>
+  <path fill="#FFF" d="M3 3h24v3h-24z"/>
+  <path fill="#FFF" d="M0 6h30v24h-30z"/>
+  <path fill="#FFF" d="M0 30h6v4h-6z"/>
+  <path fill="#FFF" d="M12 30h6v4h-6z"/>
+  <path fill="#FFF" d="M24 30h6v4h-6z"/>
+  <path fill="#0A1F8F" d="M7 11h5v7h-5z"/>
+  <path fill="#0A1F8F" d="M18 11h5v7h-5z"/>
+  <path fill="#0A1F8F" d="M11 22h8v4h-8z"/>
+  </g>
+  </g>
+  <g shape-rendering="auto">
+  <circle cx="126" cy="52" r="13" fill="#7CCBFF" fill-opacity=".55" stroke="#000" stroke-width="7"/>
+  <circle cx="126" cy="52" r="13" fill="none" stroke="#FFE600" stroke-width="3"/>
+  <path d="M136 62l13 14" stroke="#000" stroke-width="8"/>
+  <path d="M137 63l11 12" stroke="#FF9A1F" stroke-width="4"/>
+  </g>
+</svg>
