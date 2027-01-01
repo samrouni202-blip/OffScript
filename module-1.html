@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How AI Works - OffScript</title>
+  <link rel="icon" href="images/script-face.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap">
+  <link rel="stylesheet" href="css/module.css">
+  <link rel="stylesheet" href="css/activities.css">
+  <link rel="stylesheet" href="css/word-snake.css">
+  <link rel="stylesheet" href="css/be-the-script.css">
+  <script src="js/module-1-lessons.js" defer></script>
+  <script src="js/module-1-quiz.js" defer></script>
+  <script src="js/word-snake-levels.js" defer></script>
+  <script src="js/be-the-script-rounds.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/pixel-art.js" defer></script>
+  <script src="js/celebrate.js" defer></script>
+  <script src="js/lesson.js" defer></script>
+  <script src="js/activities.js" defer></script>
+  <script src="js/word-snake.js" defer></script>
+  <script src="js/word-snake-draw.js" defer></script>
+  <script src="js/be-the-script.js" defer></script>
+  <script src="js/trapdoors.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/module-1.js" defer></script>
+  <script src="js/module.js" defer></script>
+</head>
+<body>
+<div class="page">
+  <header class="header">
+    <h1 class="logo" aria-label="OffScript">
+      <svg viewBox="0 0 880 250" aria-hidden="true" font-family="'Rubik Mono One','Arial Black',sans-serif">
+        <defs>
+          <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ff2e63"></stop>
+            <stop offset=".28" stop-color="#ff9a1f"></stop>
+            <stop offset=".5" stop-color="#ffe600"></stop>
+            <stop offset=".74" stop-color="#4be06a"></stop>
+            <stop offset="1" stop-color="#4fc3ff"></stop>
+          </linearGradient>
+        </defs>
+        <g transform="skewY(-5) translate(0 62)" font-size="122">
+          <g fill="#0a1f8f">
+            <text x="28" y="164" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+            <text x="25" y="160" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+            <text x="22" y="156" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+            <text x="19" y="152" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+            <text x="16" y="148" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+          </g>
+          <text x="12" y="144" textLength="826" lengthAdjust="spacingAndGlyphs" fill="url(#rainbow)" stroke="#fff" stroke-width="3">OffScript</text>
+        </g>
+      </svg>
+    </h1>
+    <span>How AI Works</span>
+    <span class="xp-total">0 XP</span>
+    <button type="button" class="header-link results-button" hidden>Results</button>
+    <a class="header-link" href="home.html">Home</a>
+  </header>
+
+  <div class="top-row">
+    <nav class="tabs" aria-label="Lessons and games"></nav>
+    <div class="script-corner">
+      <p class="script-line" aria-live="polite"></p>
+      <div class="script-screen" aria-hidden="true">
+        <svg viewBox="0 0 160 110">
+          <path d="M4 2H156V108H4Z" fill="#e9ecf7" stroke="#000" stroke-width="4"></path>
+          <path d="M13 11H147V96H13Z" fill="#0a1f8f"></path>
+          <path class="script-face" fill="#7cff9b" shape-rendering="crispEdges"></path>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <main class="folder">
+    <div class="paper">
+      <div class="live">
+        <div class="paper-head">
+          <h2 class="paper-title" tabindex="-1"></h2>
+          <div class="screen-dots" role="group" aria-label="Screens in this lesson"></div>
+          <span class="screen-count"></span>
+        </div>
+        <p class="intro"></p>
+      </div>
+
+      <div class="activity live">
+        <div class="reading" data-part="reading" hidden></div>
+        <div data-part="play" hidden></div>
+        <div class="lesson-done" data-part="done" hidden></div>
+        <div class="reading" data-part="how" hidden></div>
+
+        <div class="snake" data-part="snake" data-tight hidden>
+          <div class="snake-head">
+            <p class="snake-sentence" aria-live="polite"></p>
+            <p class="snake-status"><span class="snake-goal"></span><b class="snake-hearts" role="img"></b></p>
+          </div>
+          <div class="snake-board">
+            <canvas class="snake-canvas" role="img" aria-label="Word Snake board"></canvas>
+            <div class="snake-popup">
+              <div>
+                <h3></h3>
+                <p class="popup-text"></p>
+                <p class="snake-quote"></p>
+                <div class="button-row">
+                  <button type="button" class="button button-yellow level-button"></button>
+                  <button type="button" class="button skip-level">Skip this level</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="snake-foot">
+            <p class="snake-note" aria-live="polite"></p>
+            <div class="snake-settings">
+              <button type="button" class="button speed-button"></button>
+              <button type="button" class="button" data-sound></button>
+            </div>
+          </div>
+          <div class="dpad" aria-label="Steer">
+            <button type="button" class="button dpad-up" data-turn="U" aria-label="Up">&#9650;</button>
+            <button type="button" class="button dpad-left" data-turn="L" aria-label="Left">&#9664;</button>
+            <button type="button" class="button dpad-down" data-turn="D" aria-label="Down">&#9660;</button>
+            <button type="button" class="button dpad-right" data-turn="R" aria-label="Right">&#9654;</button>
+          </div>
+        </div>
+        <div class="snake" data-part="snake-end" hidden></div>
+
+        <div data-part="fake" data-tight hidden>
+          <div class="scoreboard">
+            <span>You <b class="your-score">0</b></span>
+            <span class="script-score">SCRIPT <b>0</b></span>
+            <button type="button" class="button sound-button" data-sound></button>
+          </div>
+          <p class="round-question"></p>
+
+          <form class="fake-form">
+            <label for="fake">Your made-up answer</label>
+            <div>
+              <input id="fake" class="fake-input" type="text" maxlength="50" autocomplete="off">
+              <button type="submit" class="button button-yellow">Hand it in</button>
+            </div>
+            <p class="fake-error" aria-live="polite"></p>
+            <p class="side-label check-title">Your classmates check three things:</p>
+            <div class="check-list"></div>
+            <p class="fool-count" aria-live="polite"></p>
+            <p><button type="button" class="button idea-button">Stuck? Borrow an idea (it fools 2 at most)</button></p>
+            <p class="caption">Do not use the names of people you know. Your answer stays on this screen.</p>
+          </form>
+
+          <div class="vote">
+            <div class="answers is-doors"></div>
+            <canvas class="stage" role="img" aria-label="Classmates standing on four trapdoors"></canvas>
+            <div class="stage-bar" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <button type="button" class="button back-button">Back</button>
+        <div class="spacer"></div>
+        <span class="xp-note"></span>
+        <button type="button" class="button button-yellow next-button">Next</button>
+      </div>
+
+      <div class="finish" hidden>
+        <div class="finish-badge" style="background-image: url('images/badges/word-guesser.svg')" role="img" aria-label="How AI Works badge"></div>
+        <h2 tabindex="-1">You finished How AI Works</h2>
+        <p class="finish-score"></p>
+        <p>You got the How AI Works badge and 140 XP. A card pack costs 200, so you are most of the way there.</p>
+        <div class="finish-stats"></div>
+        <p class="perfect-guess">Four for four on your first guess. Would you trust a first guess on a graded report?</p>
+        <p class="side-label">Why SCRIPT is so sure and so wrong</p>
+        <div class="remember">
+          <p><b>The guess.</b> A chatbot writes one likely piece at a time.</p>
+          <p><b>The pile.</b> It can only learn from what is in there.</p>
+          <p><b>The voice.</b> Sounding sure is not proof.</p>
+        </div>
+        <p class="last-line"></p>
+        <div class="button-row">
+          <a class="button button-yellow home-button" href="module-2.html">Go to Module 2</a>
+          <button type="button" class="button" data-replay="4">Play Be the SCRIPT again</button>
+          <button type="button" class="button restart-button">Start this module over</button>
+          <a class="button home-button" href="home.html">Back to home</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

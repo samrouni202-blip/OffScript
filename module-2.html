@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hallucinations - OffScript</title>
+  <link rel="icon" href="images/script-face.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap">
+  <link rel="stylesheet" href="css/module.css">
+  <link rel="stylesheet" href="css/activities.css">
+  <link rel="stylesheet" href="css/more-activities.css">
+  <link rel="stylesheet" href="css/solitaire.css">
+  <link rel="stylesheet" href="css/ghost-hunt.css">
+  <script src="js/module-2-lessons.js" defer></script>
+  <script src="js/module-2-quiz.js" defer></script>
+  <script src="js/ghost-hunt-reports.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/pixel-art.js" defer></script>
+  <script src="js/celebrate.js" defer></script>
+  <script src="js/lesson.js" defer></script>
+  <script src="js/activities.js" defer></script>
+  <script src="js/more-activities.js" defer></script>
+  <script src="js/solitaire-text.js" defer></script>
+  <script src="js/solitaire-table.js" defer></script>
+  <script src="js/script-moves.js" defer></script>
+  <script src="js/bigfoot.js" defer></script>
+  <script src="js/solitaire.js" defer></script>
+  <script src="js/ghost-hunt.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/module-2.js" defer></script>
+  <script src="js/module.js" defer></script>
+</head>
+<body>
+<div class="page">
+  <header class="header">
+    <h1 class="logo" aria-label="OffScript">
+      <svg viewBox="0 0 880 250" aria-hidden="true" font-family="'Rubik Mono One','Arial Black',sans-serif">
+        <defs>
+          <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ff2e63"></stop>
+            <stop offset=".28" stop-color="#ff9a1f"></stop>
+            <stop offset=".5" stop-color="#ffe600"></stop>
+            <stop offset=".74" stop-color="#4be06a"></stop>
+            <stop offset="1" stop-color="#4fc3ff"></stop>
+          </linearGradient>
+        </defs>
+        <g transform="skewY(-5) translate(0 62)" font-size="122">
+          <g fill="#0a1f8f">
+            <text x="28" y="164" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+            <text x="25" y="160" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+            <text x="22" y="156" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+            <text x="19" y="152" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+            <text x="16" y="148" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+          </g>
+          <text x="12" y="144" textLength="826" lengthAdjust="spacingAndGlyphs" fill="url(#rainbow)" stroke="#fff" stroke-width="3">OffScript</text>
+        </g>
+      </svg>
+    </h1>
+    <span>Hallucinations</span>
+    <span class="xp-total">0 XP</span>
+    <button type="button" class="header-link results-button" hidden>Results</button>
+    <a class="header-link" href="home.html">Home</a>
+  </header>
+
+  <div class="top-row">
+    <nav class="tabs" aria-label="Lessons and games"></nav>
+    <div class="script-corner">
+      <p class="script-line" aria-live="polite"></p>
+      <div class="script-screen" aria-hidden="true">
+        <svg viewBox="0 0 160 110">
+          <path d="M4 2H156V108H4Z" fill="#e9ecf7" stroke="#000" stroke-width="4"></path>
+          <path d="M13 11H147V96H13Z" fill="#0a1f8f"></path>
+          <path class="script-face" fill="#7cff9b" shape-rendering="crispEdges"></path>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <main class="folder">
+    <div class="paper">
+      <div class="live">
+        <div class="paper-head">
+          <h2 class="paper-title" tabindex="-1"></h2>
+          <div class="screen-dots" role="group" aria-label="Screens in this lesson"></div>
+          <span class="screen-count"></span>
+        </div>
+        <p class="intro"></p>
+      </div>
+
+      <div class="activity live">
+        <div class="reading" data-part="reading" hidden></div>
+        <div data-part="play" hidden></div>
+        <div class="lesson-done" data-part="done" hidden></div>
+        <div class="reading" data-part="how" hidden></div>
+
+        <div class="solitaire" data-part="solitaire" data-tight hidden></div>
+
+        <div class="ghost-hunt" data-part="ghost-hunt" data-tight hidden>
+          <div class="report"></div>
+          <div class="browser">
+            <div class="browser-bar"><b>Search</b><span class="searches-left"></span></div>
+            <div class="browser-page" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <button type="button" class="button back-button">Back</button>
+        <div class="spacer"></div>
+        <span class="xp-note"></span>
+        <button type="button" class="button button-yellow next-button">Next</button>
+      </div>
+
+      <div class="finish" hidden>
+        <div class="finish-badge" style="background-image: url('images/badges/fake-spotter.svg')" role="img" aria-label="Hallucinations badge"></div>
+        <h2 tabindex="-1">You finished Hallucinations</h2>
+        <p>You got the Hallucinations badge and 140 XP. With Module 1, that is enough for a card pack.</p>
+        <div class="finish-stats"></div>
+        <p class="side-label">What to do when AI gives you a fact</p>
+        <div class="remember">
+          <p><b>Pull it apart.</b> One answer, many claims. Each can be wrong by itself.</p>
+          <p><b>Find the source.</b> A citation proves nothing until you find it and read it.</p>
+          <p><b>Read sideways.</b> Leave the chat and see what others say.</p>
+        </div>
+        <p class="last-line">Staring at a claim never tells you if it is true. Looking it up does.</p>
+        <div class="button-row">
+          <a class="button button-yellow home-button" href="module-3.html">Go to Module 3</a>
+          <button type="button" class="button" data-replay="2">Play Solitaire again</button>
+          <button type="button" class="button" data-replay="4">Play the ghost hunt again</button>
+          <button type="button" class="button restart-button">Start this module over</button>
+          <a class="button home-button" href="home.html">Back to home</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
