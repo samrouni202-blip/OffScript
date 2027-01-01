@@ -1,133 +1,122 @@
-const sparkColors = ['#ffe600', '#ff5fa8', '#5be37d', '#4fc3ff', '#ff9a1f'];
+const NEEDS_HELP = 50;
+const ON_TRACK = 80;
 
-// moves: right and left cross the screen, up peeks over the bottom edge
-const surprises = [
-  { draw: drawCat, w: 58, h: 30, move: 'right', lift: 46 },
-  { draw: drawMonaLisa, w: 48, h: 60, move: 'up' },
-  { draw: drawScream, w: 48, h: 60, move: 'up' },
-  { draw: drawPearlGirl, w: 48, h: 60, move: 'up' },
-  { draw: drawWave, w: 92, h: 44, move: 'left' },
-  { draw: drawMoai, w: 44, h: 56, move: 'up' },
-  { draw: drawUfo, w: 64, h: 60, move: 'right' },
-  { draw: drawBigfoot, w: 44, h: 56, move: 'right' },
-  { draw: drawSkeleton, w: 46, h: 58, move: 'up' },
-  { draw: drawDino, w: 68, h: 50, move: 'left' }
+const smile = 'M34 28h14v7H34zM72 28h14v7H72zM36 48h7v6h-7zM43 54h34v6H43zM77 48h7v6h-7z';
+const frown = 'M36 26h10v10H36zM74 26h10v10H74zM43 50h34v6H43zM36 56h7v6h-7zM77 56h7v6h-7z';
+
+const students = [
+  { name: 'Maya', scores: [90, 80, null], color: '#ffb347' },
+  { name: 'Jordan', scores: [75, 45, null], color: '#7ccbff' },
+  { name: 'Dev', scores: [95, 90, 85], color: '#a5dd6a' },
+  { name: 'Wren', scores: [40, null, null], color: '#ff8a7a' },
+  { name: 'Theo', scores: [80, 75, null], color: '#c3a1ff' },
+  { name: 'Priya', scores: [85, 90, 70], color: '#e9ecf7' },
+  { name: 'Omar', scores: [70, 60, null], color: '#ffb347' },
+  { name: 'Skye', scores: [90, 85, 80], color: '#7ccbff' }
 ];
 
-let bag = [];
-let lastSurprise = null;
-let surpriseOn = false;
+const taught = modules.slice(0, OPEN_MODULES).map((m) => m.name);
+const desks = document.querySelector('.desks');
+const panel = document.querySelector('.class-panel');
+const assignButton = panel.querySelector('.assign-button');
+const assignedNote = panel.querySelector('.assigned-note');
+const assigned = new Set();
 
-// every surprise shows up once before any of them repeats
-function nextSurprise() {
-  if (!bag.length) {
-    bag = shuffle(surprises);
-    if (bag[bag.length - 1] === lastSurprise) bag.reverse();
-  }
-  lastSurprise = bag.pop();
-  return lastSurprise;
+let picked = null;
+
+function finished(s) {
+  return s.scores.filter((n) => n !== null);
 }
 
-function addLayer(cls) {
-  const el = document.createElement('div');
-  el.className = cls;
-  el.setAttribute('aria-hidden', 'true');
-  page.append(el);
-  return el;
+function lowest(s) {
+  return Math.min(...finished(s));
 }
 
-function addSpark(layer, x, y, dx, dy, i) {
-  const size = i % 3 ? 26 : 42;
-  const far = 30 + Math.random() * 38;
-  layer.insertAdjacentHTML('beforeend', `
-    <svg viewBox="0 0 12 12" width="${size}" height="${size}" style="left: ${x - size / 2}px; top: ${y - size / 2}px">
-      <path d="M6 0L7.3 4.7L12 6L7.3 7.3L6 12L4.7 7.3L0 6L4.7 4.7Z" fill="${sparkColors[i % 5]}" stroke="#000" stroke-width=".8" stroke-linejoin="round"></path>
-    </svg>`);
-  layer.lastElementChild.animate([
-    { transform: 'scale(0)' },
-    { transform: `translate(${dx * far * 0.7}px, ${dy * far * 0.7}px) scale(1.1) rotate(12deg)`, offset: 0.45 },
-    { transform: `translate(${dx * far}px, ${dy * far}px) scale(0) rotate(90deg)` }
-  ], { duration: 750 + Math.random() * 250, delay: Math.random() * 90, easing: 'ease-out', fill: 'both' });
+function needsHelp(s) {
+  return lowest(s) < NEEDS_HELP;
 }
 
-// sparkles start on the edge of the button, not the middle, so you can still read it
-function addSparkles(box) {
-  const old = find('.sparkles:not(.is-surprise)');
-  if (old) old.remove();
-
-  const layer = addLayer('sparkles');
-  const edge = page.getBoundingClientRect();
-  const x = box.left - edge.left + box.width / 2;
-  const y = box.top - edge.top + box.height / 2;
-
-  for (let i = 0; i < 16; i++) {
-    const angle = (i + Math.random() * 0.6) / 16 * Math.PI * 2;
-    const dx = Math.cos(angle);
-    const dy = Math.sin(angle);
-    const reach = Math.min(box.width / 2 / Math.max(Math.abs(dx), 0.01), box.height / 2 / Math.max(Math.abs(dy), 0.01));
-    addSpark(layer, x + dx * reach, y + dy * reach, dx, dy, i);
-  }
-  setTimeout(() => layer.remove(), 1200);
+function average(i) {
+  const list = students.map((s) => s.scores[i]).filter((n) => n !== null);
+  return Math.round(list.reduce((a, b) => a + b, 0) / list.length);
 }
 
-function twirl(btn) {
-  const turn = [{ transform: 'none' }, { transform: 'rotate(360deg)' }];
-  if (btn) btn.animate(turn, { duration: 550, easing: 'ease-out', pseudoElement: '::before' });
-  find('.script-screen').animate([
-    { transform: 'perspective(500px) rotateY(0)' },
-    { transform: 'perspective(500px) rotateY(360deg)' }
-  ], { duration: 700, easing: 'ease-in-out' });
+function nextModule(s) {
+  const done = finished(s).length;
+  const review = lowest(s) < ON_TRACK || done === taught.length;
+  return { review, name: taught[review ? s.scores.indexOf(lowest(s)) : done] };
 }
 
-function surpriseSteps(move, w) {
-  const across = [{ transform: `translateX(${-w}px)` }, { transform: `translateX(${page.offsetWidth}px)` }];
-  if (move === 'right') return across;
-  if (move === 'left') return across.reverse();
-  return [
-    { transform: 'translateY(105%)' },
-    { transform: 'translateY(0)', offset: 0.14 },
-    { transform: 'translateY(0)', offset: 0.86 },
-    { transform: 'translateY(105%)' }
-  ];
+function tipFor(s) {
+  const next = nextModule(s);
+  if (needsHelp(s)) return `${s.name} needs help with ${next.name}.`;
+  return next.review ? `Lowest so far: ${next.name}.` : `On track. Next up: ${next.name}.`;
 }
 
-function surprise() {
-  if (surpriseOn) return;
-  surpriseOn = true;
-
-  const { draw, w, h, move, lift = 0 } = nextSurprise();
-  const size = page.offsetWidth < 700 ? 2 : window.innerHeight < 800 ? 3 : 3.5;
-  const layer = addLayer('sparkles is-surprise');
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  canvas.style.cssText = `position: absolute; image-rendering: pixelated; width: ${w * size}px; height: ${h * size}px`;
-  canvas.style.left = move === 'up' ? `${(page.offsetWidth - w * size) / 2}px` : 0;
-  layer.append(canvas);
-
-  const x = canvas.getContext('2d');
-  const start = Date.now();
-  const paint = () => {
-    const edge = page.getBoundingClientRect();
-    x.clearRect(0, 0, w, h);
-    draw(x, (Date.now() - start) / 1000);
-    canvas.style.top = `${Math.min(edge.bottom, window.innerHeight) - edge.top - h * size - lift}px`;
-  };
-  paint();
-
-  const timer = setInterval(paint, 60);
-  const ms = move === 'up' ? 2900 : 3200;
-  canvas.animate(surpriseSteps(move, w * size), { duration: ms, easing: move === 'up' ? 'ease-out' : 'linear', fill: 'both' });
-  setTimeout(() => {
-    clearInterval(timer);
-    layer.remove();
-    surpriseOn = false;
-  }, ms + 60);
+function scoreHtml(name, score) {
+  return `
+    <li>
+      <b>${name}</b>
+      <div class="score-bar"><i style="width: ${score || 0}%"></i></div>
+      <em>${score === null ? 'Not yet' : `${score}%`}</em>
+    </li>`;
 }
 
-function celebrate(box, btn) {
-  if (calm.matches) return;
-  addSparkles(box);
-  twirl(btn);
-  surprise();
+function deskHtml(s, i) {
+  const done = `${finished(s).length} of ${taught.length}`;
+  const help = needsHelp(s);
+
+  return `
+    <li>
+      <button type="button" data-student="${i}" aria-pressed="false" aria-label="${s.name}, ${done} modules done${help ? ', needs help' : ''}">
+        ${help ? '<i class="help-flag">!</i>' : ''}
+        <svg viewBox="0 0 120 104" aria-hidden="true">
+          <path fill="${s.color}" d="M4 4H116V82H4Z" stroke="#000" stroke-width="5"></path>
+          <path d="M44 84H76V94H88V102H32V94H44Z" fill="#a9b0bd" stroke="#000" stroke-width="4"></path>
+          <path fill="#0a1f8f" d="M15 14H105V72H15Z"></path>
+          <path fill="#7cff9b" shape-rendering="crispEdges" d="${help ? frown : smile}"></path>
+        </svg>
+        <b>${s.name}</b>
+        <small>${done}</small>
+      </button>
+    </li>`;
 }
+
+function showPanel() {
+  const scores = taught.map((name, i) => scoreHtml(name, picked ? picked.scores[i] : average(i)));
+  const helpCount = students.filter(needsHelp).length;
+
+  panel.querySelector('.class-title').textContent = picked ? picked.name : 'Your class';
+  panel.querySelector('.class-summary').textContent = `How often ${picked ? picked.name : 'the class'} caught SCRIPT being wrong.`;
+  panel.querySelector('.score-list').innerHTML = scores.join('');
+  panel.querySelector('.class-tip').textContent = picked ? tipFor(picked) : `${helpCount} students need help. They are marked with a !`;
+
+  assignButton.hidden = !picked || assigned.has(picked);
+  assignedNote.hidden = !assigned.has(picked);
+  if (!picked) return;
+  assignButton.textContent = `Assign ${nextModule(picked).name} to ${picked.name}`;
+  assignedNote.textContent = `Assigned to ${picked.name}. Just ${picked.name}.`;
+}
+
+function pickStudent(btn) {
+  picked = students[btn.dataset.student];
+  desks.querySelectorAll('button').forEach((b) => {
+    b.classList.toggle('is-active', b === btn);
+    b.setAttribute('aria-pressed', b === btn);
+  });
+  showPanel();
+}
+
+desks.innerHTML = students.map(deskHtml).join('');
+
+desks.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-student]');
+  if (btn) pickStudent(btn);
+});
+
+assignButton.addEventListener('click', () => {
+  assigned.add(picked);
+  showPanel();
+});
+
+showPanel();
