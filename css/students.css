@@ -1,0 +1,355 @@
+/* One student */
+.student {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 410px minmax(0, 1fr);
+    gap: 28px;
+}
+
+.page .student__name {
+    font-size: 40px;
+}
+
+.page .student__next b,
+.page .student__next span {
+    display: block;
+}
+
+.student__next .button {
+    margin-top: 10px;
+    width: 100%;
+}
+
+.student__actions {
+    display: grid;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.student-bar {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.student-bar .script-says {
+    flex: 1;
+}
+
+.student-bar .button-row {
+    margin: 0;
+}
+
+.page .student-bar .button {
+    flex: none;
+    padding: 0 18px;
+    min-height: 62px;
+}
+
+.page .student-bar .button:focus-visible {
+    outline: 4px solid #fff;
+}
+
+.page .student__hint {
+    margin: 14px 0 8px;
+}
+
+.score-line em {
+    font-style: normal;
+    font-weight: 700;
+    text-align: right;
+}
+
+.score-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 66px;
+    gap: 16px;
+    align-items: center;
+    min-height: 38px;
+}
+
+.score-line .meter {
+    display: block;
+}
+
+.score-line.score-line--low .meter i {
+    background: #d0021b;
+}
+
+.student-work {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-top: 2px solid #c9cfd9;
+}
+
+.student-work b,
+.student-work span {
+    display: block;
+}
+
+.student-work em {
+    flex: none;
+    font-style: normal;
+    font-weight: 700;
+    padding: 5px 12px;
+    border: 3px solid #000;
+    background: #e9edf4;
+}
+
+.student-work .student-work__status--done {
+    background: #a8f0b6;
+}
+
+.student-work .student-work__status--missing {
+    background: #ffd3cc;
+}
+
+/* Picking students by name */
+.student-picker {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.page .student-picker button {
+    min-height: 52px;
+    border: 3px solid #000;
+    background: #fff;
+    font-size: 18px;
+}
+
+.page .student-picker button:hover {
+    background: #fff3a6;
+}
+
+.page .student-picker .student-picker__item--help::after {
+    content: " !";
+    color: #b0021b;
+    font-weight: 700;
+}
+
+.page .student-picker [aria-pressed="true"] {
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+}
+
+.reading-text div {
+    margin-top: 20px;
+}
+
+.page .reading-text h3 {
+    font-size: 23px;
+    margin-bottom: 6px;
+}
+
+.reading-text p {
+    max-width: 68ch;
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+.reading-text p + p {
+    margin-top: 8px !important;
+}
+
+.page .reading-text .reading-text__word {
+    padding: 8px 14px;
+    border-left: 8px solid var(--yellow);
+    background: #fffbe0;
+}
+
+.student-scores {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.student-scores__module {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 7px 0;
+    border-top: 3px solid #000;
+}
+
+.student-scores__module:first-child {
+    border: 0;
+}
+
+.student-scores__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 4px;
+}
+
+.page .student-scores__header h3 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.student-scores__header > span {
+    font-weight: 700;
+}
+
+.student-scores .score-line {
+    min-height: 30px;
+}
+
+.page .report p {
+    margin-top: 14px;
+    font-size: 20px;
+    line-height: 1.45;
+}
+
+.page .report .button {
+    margin-top: 22px;
+    min-width: 200px;
+}
+
+.groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.groups > div {
+    padding: 14px 18px;
+    border: 3px solid #000;
+    background: #fffbe0;
+}
+
+.groups p {
+    font-size: 20px;
+    line-height: 1.45;
+    white-space: pre-line;
+}
+
+@media (max-height: 800px) and (min-width: 1051px) {
+    .page .student-bar .button {
+        min-height: 48px;
+        font-size: 17px;
+    }
+
+    .page .student__name {
+        font-size: 30px;
+    }
+
+    .student__actions {
+        gap: 6px;
+        padding-top: 8px;
+    }
+
+    .page .student__actions .button,
+    .page .student__next .button {
+        min-height: 40px;
+        font-size: 17px;
+    }
+
+    .student__next .button {
+        margin-top: 6px;
+    }
+
+    .page .student__hint {
+        margin: 8px 0 4px;
+        font-size: 16px;
+    }
+
+    .score-line {
+        min-height: 30px;
+        font-size: 17px;
+    }
+
+    .student-work {
+        padding: 7px 0;
+    }
+
+    .student-scores__module {
+        padding: 3px 0;
+    }
+
+    .student-scores__header {
+        margin-bottom: 0;
+    }
+
+    .page .student-scores__header h3 {
+        font-size: 18px;
+    }
+
+    .student-scores .score-line {
+        min-height: 25px;
+        font-size: 16px;
+    }
+
+    .page .student__hint {
+        margin: 5px 0 2px;
+    }
+}
+
+@media (max-width: 1300px) {
+    .student {
+        grid-template-columns: 350px minmax(0, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 1050px) {
+    .student-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .page .student-bar .button {
+        flex: 1;
+        min-height: 50px;
+    }
+
+    .student {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .student__details {
+        min-height: 420px;
+    }
+}
+
+@media (max-width: 600px) {
+    .score-line {
+        grid-template-columns: minmax(0, 1fr) 62px;
+        gap: 3px 12px;
+        padding: 5px 0;
+    }
+
+    .score-line .meter {
+        grid-column: 1/-1;
+        grid-row: 2;
+    }
+
+    .student-picker {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .student-scores__header {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .groups > div {
+        padding: 10px 12px;
+    }
+}

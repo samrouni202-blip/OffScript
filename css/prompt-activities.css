@@ -1,0 +1,106 @@
+.prompt-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.page .prompt-form__input {
+    display: block;
+    width: 100%;
+    height: 92px;
+    padding: 12px 16px;
+    border: 3px solid #000;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    font: inherit;
+    font-size: 22px;
+    line-height: 1.35;
+    resize: none;
+}
+
+.page .prompt-form__input:focus-visible {
+    outline: 4px solid #1f6bff;
+    outline-offset: 2px;
+}
+
+.prompt-form__parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.prompt-form__part {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 14px;
+    border: 3px solid #000;
+    background: #fff;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.prompt-form__part::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border: 3px solid #000;
+    background: #fff;
+}
+
+.prompt-form__part.prompt-form__part--found {
+    background: #a8f0b6;
+}
+
+.prompt-form__part.prompt-form__part--found::before {
+    background: #0a8f3c;
+}
+
+.page .cards.detail-cards .choice-card {
+    min-height: 70px;
+    cursor: default;
+    padding: 8px 14px;
+    font-size: 19px;
+}
+
+.detail-cards .choice-card {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: center;
+}
+
+.page .cards.detail-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+@media (max-width: 1300px), (max-height: 800px) {
+    .page .prompt-form__input {
+        height: 62px;
+        font-size: 18px;
+        padding: 5px 12px;
+    }
+
+    .prompt-form__part {
+        font-size: 16px;
+        padding: 3px 10px;
+    }
+
+    .prompt-form {
+        gap: 8px;
+    }
+
+    .page .cards.detail-cards .choice-card {
+        min-height: 46px;
+        padding: 2px 11px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .page .prompt-form__input {
+        height: 112px;
+    }
+}

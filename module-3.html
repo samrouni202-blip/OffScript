@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prompting - OffScript</title>
+    <link rel="icon" href="images/script-face.svg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap">
+    <link rel="stylesheet" href="css/module.css">
+    <link rel="stylesheet" href="css/activities.css">
+    <link rel="stylesheet" href="css/prompt-activities.css">
+    <link rel="stylesheet" href="css/spin-game.css">
+    <script src="js/module-3-lessons.js" defer></script>
+    <script src="js/module-3-quiz.js" defer></script>
+    <script src="js/spin-data.js" defer></script>
+    <script src="js/tools.js" defer></script>
+    <script src="js/pixel-art.js" defer></script>
+    <script src="js/celebrate.js" defer></script>
+    <script src="js/lesson.js" defer></script>
+    <script src="js/activities.js" defer></script>
+    <script src="js/prompt-checker.js" defer></script>
+    <script src="js/prompt-activities.js" defer></script>
+    <script src="js/spin-wheel.js" defer></script>
+    <script src="js/spin-game.js" defer></script>
+    <script src="js/quiz.js" defer></script>
+    <script src="js/module-3.js" defer></script>
+    <script src="js/module.js" defer></script>
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <h1 class="logo" aria-label="OffScript">
+            <svg viewBox="0 0 880 250" aria-hidden="true" font-family="'Rubik Mono One','Arial Black',sans-serif">
+                <defs>
+                    <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#ff2e63"></stop>
+                        <stop offset=".28" stop-color="#ff9a1f"></stop>
+                        <stop offset=".5" stop-color="#ffe600"></stop>
+                        <stop offset=".74" stop-color="#4be06a"></stop>
+                        <stop offset="1" stop-color="#4fc3ff"></stop>
+                    </linearGradient>
+                </defs>
+                <g transform="skewY(-5) translate(0 62)" font-size="122">
+                    <g fill="#0a1f8f">
+                        <text x="28" y="164" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+                        <text x="25" y="160" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+                        <text x="22" y="156" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+                        <text x="19" y="152" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+                        <text x="16" y="148" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+                    </g>
+                    <text x="12" y="144" textLength="826" lengthAdjust="spacingAndGlyphs" fill="url(#rainbow)" stroke="#fff" stroke-width="3">OffScript</text>
+                </g>
+            </svg>
+        </h1>
+        <span>Prompting</span>
+        <span class="xp-total">0 XP</span>
+        <button type="button" class="header-link results-button" hidden>Results</button>
+        <a class="header-link" href="home.html">Home</a>
+    </header>
+
+    <div class="top-row">
+        <nav class="tabs" aria-label="Lessons and games"></nav>
+        <div class="script-corner">
+            <p class="script-line" aria-live="polite"></p>
+            <div class="script-screen" aria-hidden="true">
+                <svg viewBox="0 0 160 110">
+                    <path d="M4 2H156V108H4Z" fill="#e9ecf7" stroke="#000" stroke-width="4"></path>
+                    <path d="M13 11H147V96H13Z" fill="#0a1f8f"></path>
+                    <path class="script-face" fill="#7cff9b" shape-rendering="crispEdges"></path>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <main class="folder">
+        <div class="paper">
+            <div class="live">
+                <div class="paper-head">
+                    <h2 class="paper-title" tabindex="-1"></h2>
+                    <div class="screen-dots" role="group" aria-label="Screens in this lesson"></div>
+                    <span class="screen-count"></span>
+                </div>
+                <p class="intro"></p>
+            </div>
+
+            <div class="activity live">
+                <div class="reading" data-part="reading" hidden></div>
+                <div data-part="play" hidden></div>
+                <div class="lesson-done" data-part="done" hidden></div>
+                <div class="reading" data-part="how" hidden></div>
+
+                <div class="spin-game" data-part="spin-game" data-tight hidden></div>
+            </div>
+
+            <div class="footer">
+                <button type="button" class="button back-button">Back</button>
+                <div class="spacer"></div>
+                <span class="xp-note"></span>
+                <button type="button" class="button button-yellow next-button">Next</button>
+            </div>
+
+            <div class="finish" hidden>
+                <div class="finish-badge" style="background-image: url('images/badges/clear-asker.svg')" role="img" aria-label="Prompting badge"></div>
+                <h2 tabindex="-1">You finished Prompting</h2>
+                <p>You got the Prompting badge and 140 XP. Three modules down.</p>
+                <div class="finish-stats"></div>
+                <p class="side-label">Your prompt checklist</p>
+                <div class="remember">
+                    <p><b>The job.</b> Say what to do, and what it is about.</p>
+                    <p><b>The details.</b> Background, limits and format. Nothing private.</p>
+                    <p><b>The fix.</b> Name the problem, say what you want, then check the facts.</p>
+                </div>
+                <p class="last-line">SCRIPT did not get smarter. You got clearer.</p>
+                <div class="button-row">
+                    <button type="button" class="button button-yellow" data-replay="3">Spin again</button>
+                    <button type="button" class="button restart-button">Start this module over</button>
+                    <a class="button home-button" href="home.html">Back to home</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

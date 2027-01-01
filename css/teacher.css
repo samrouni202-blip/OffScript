@@ -1,0 +1,904 @@
+:root {
+    --teal: #0e7c7b;
+    --blue: #0a1f8f;
+    --yellow: #ffe600;
+    --screen-green: #7cff9b;
+    --gray: #c6c6c6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--teal);
+}
+
+.page,
+.page * {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.page {
+    min-height: 100vh;
+    color: #000;
+    background: var(--teal) repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.05) 0 5px, transparent 5px 10px);
+    font: 400 18px/1.35 Tahoma, Verdana, "DejaVu Sans", sans-serif;
+}
+
+.page h1,
+.page h2,
+.page p,
+.page ul {
+    margin: 0;
+    padding: 0;
+}
+
+.page svg {
+    display: block;
+}
+
+.page button {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.page button:focus-visible {
+    outline: 4px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px #000;
+}
+
+/* Header and tabs */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 104px;
+    padding: 0 36px;
+}
+
+.header__logo {
+    width: 244px;
+}
+
+.header__logo svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.header__label {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* SCRIPT and its speech bubble */
+.script-says {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.script-says svg {
+    flex: none;
+    width: 118px;
+}
+
+.script-says p {
+    position: relative;
+    flex: 1;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    padding: 12px 22px;
+    border: 4px solid #000;
+    background: var(--blue);
+    color: var(--screen-green);
+    font-size: 21px;
+}
+
+.script-says p::before {
+    content: "";
+    position: absolute;
+    left: -16px;
+    top: 50%;
+    width: 16px;
+    height: 20px;
+    margin-top: -10px;
+    border: 4px solid #000;
+    border-right: 0;
+    background: var(--blue);
+}
+
+/* White boxes */
+.panel {
+    display: flex;
+    flex-direction: column;
+    padding: 26px 28px;
+    border: 4px solid #000;
+    background: #fff;
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.4);
+}
+
+.page h2 {
+    font-size: 30px;
+    line-height: 1.15;
+}
+
+.panel > p {
+    margin-top: 8px;
+}
+
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+/* Buttons */
+.page .button--logout {
+    min-height: 46px;
+    padding: 0 18px;
+    font-size: 17px;
+}
+
+.view--login .script-says,
+.login {
+    width: min(680px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.page .judge-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    min-height: 60px;
+    margin: 16px 0;
+    padding: 8px 18px;
+    text-align: left;
+}
+
+.page .judge-button b {
+    font-size: 21px;
+}
+
+.page .judge-button > span {
+    font-size: 17px;
+    font-weight: 400;
+}
+
+/* Teacher log in */
+.login label {
+    display: block;
+    margin-top: 14px;
+    font-weight: 700;
+}
+
+.login input {
+    display: block;
+    width: 100%;
+    height: 50px;
+    margin-top: 5px;
+    padding: 0 14px;
+    border: 3px solid #000;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    font: 400 19px Tahoma, Verdana, sans-serif;
+}
+
+.page .login .error {
+    min-height: 24px;
+    margin-top: 10px;
+    color: #b00016;
+    font-weight: 700;
+}
+
+.page .login__submit {
+    min-height: 60px;
+    margin-top: 6px;
+    font-size: 23px;
+}
+
+.page .login__student-link {
+    align-self: center;
+    margin-top: 12px;
+    padding: 6px;
+    color: #000;
+    text-underline-offset: 4px;
+}
+
+.page .button {
+    min-height: 52px;
+    padding: 0 24px;
+    border: 3px solid #000;
+    background: #fff;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.page .button:hover {
+    background: #fff3a6;
+}
+
+.page .button.button--main {
+    background: var(--yellow);
+}
+
+.page .button.button--main:hover {
+    background: #fff08a;
+}
+
+/* Big numbers in a row */
+.numbers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 22px;
+}
+
+.numbers div {
+    border-top: 4px solid #000;
+    padding-top: 8px;
+}
+
+.numbers b {
+    display: block;
+    font-size: 34px;
+    line-height: 1.1;
+}
+
+.numbers span {
+    display: block;
+    font-size: 16px;
+    line-height: 1.25;
+    margin-top: 4px;
+}
+
+/* A row of buttons where one is picked */
+.toggle {
+    display: flex;
+    border: 3px solid #000;
+}
+
+.page .toggle button {
+    flex: 1;
+    min-height: 46px;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.page .toggle button[aria-pressed="true"] {
+    background: var(--blue);
+    color: #fff;
+}
+
+/* Bar charts */
+.bar-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    margin: 12px 0 16px !important;
+    list-style: none;
+}
+
+.bar-list li {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) 78px;
+    align-items: center;
+    gap: 12px;
+    min-height: 38px;
+    font-size: 17px;
+    line-height: 1.15;
+}
+
+.meter {
+    height: 16px;
+    background: #e3e6ea;
+}
+
+.meter i {
+    display: block;
+    height: 100%;
+    background: var(--blue);
+    border-radius: 0 4px 4px 0;
+}
+
+.bar-list em {
+    font-style: normal;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.page .tip {
+    padding: 12px 14px;
+    margin-top: 0 !important;
+    background: #fff3a6;
+    border: 3px solid #000;
+    font-size: 17px;
+}
+
+.button-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.button-row .button {
+    flex: 1;
+}
+
+.tabs {
+    display: flex;
+    gap: 6px;
+    margin-left: 12px;
+    margin-right: auto;
+}
+
+.page .tabs button {
+    min-height: 50px;
+    padding: 0 20px;
+    border: 3px solid #000;
+    background: #fff;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.page .tabs button:hover {
+    background: #fff3a6;
+}
+
+.page .tabs button[aria-current] {
+    background: var(--yellow);
+}
+
+.view {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 1440px;
+    min-height: calc(100vh - 104px);
+    margin: 0 auto;
+    padding: 0 36px 32px;
+}
+
+.page h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.panel__header p {
+    margin-top: 4px;
+    font-size: 20px;
+}
+
+.page .view button:focus-visible,
+.page a:focus-visible,
+.page input:focus-visible {
+    outline: 4px solid #1f6bff;
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.page .error {
+    min-height: 28px;
+    padding-top: 6px;
+    color: #b0021b;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+    color: #fff;
+}
+
+.empty-state p {
+    font-size: 21px;
+}
+
+.page .empty-state .button {
+    color: #000;
+    min-height: 64px;
+    margin-top: 8px;
+}
+
+.view .script-says svg {
+    width: 92px;
+}
+
+.view .script-says p {
+    min-height: 62px;
+}
+
+.page h2:focus {
+    outline: 0;
+}
+
+.numbers.numbers--four {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+}
+
+.page .button-row .button {
+    padding: 0 10px;
+}
+
+/* Popups */
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0, 30, 30, 0.72);
+}
+
+.overlay__panel {
+    width: 860px;
+    max-width: 100%;
+    max-height: 100%;
+    overflow: auto;
+}
+
+.overlay__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.toggle button {
+    line-height: 1.15;
+}
+
+.page .overlay button:focus-visible {
+    outline: 4px solid #1f6bff;
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.panel .bar-list {
+    flex: 1;
+}
+
+.panel.question,
+.panel.student__summary,
+.panel.student__details {
+    padding: 20px 28px;
+}
+
+body:has(.overlay:not([hidden])) {
+    overflow: hidden;
+}
+
+.page button.button:active,
+.page .tabs button:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.panel__header--split {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.panel__header--split .button-row {
+    flex: none;
+    margin: 0;
+}
+
+.page .overlay__actions .button {
+    padding: 0 24px;
+}
+
+.page .panel__header--split .button {
+    flex: none;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 16px;
+    color: #000;
+    font-size: 17px;
+    text-decoration: none;
+}
+
+.overlay__actions .button {
+    flex: none;
+}
+
+.overlay__actions {
+    margin-top: 20px;
+}
+
+.panel.plan__page .plan__class-note {
+    margin-top: 14px !important;
+}
+
+.overlay__panel > p {
+    margin-top: 8px;
+}
+
+@media (min-width: 701px) and (max-height: 820px) {
+    .view--login {
+        gap: 12px;
+    }
+
+    .view--login .script-says svg {
+        width: 70px;
+    }
+
+    .view--login .script-says p {
+        min-height: 50px;
+    }
+
+    .login {
+        padding: 16px 26px;
+    }
+
+    .page .judge-button {
+        min-height: 50px;
+        margin: 10px 0;
+    }
+
+    .login label {
+        margin-top: 8px;
+    }
+
+    .login input {
+        height: 42px;
+        margin-top: 3px;
+    }
+
+    .page .login .error {
+        margin-top: 5px;
+    }
+
+    .page .login__submit {
+        min-height: 50px;
+        margin-top: 2px;
+    }
+
+    .page .login__student-link {
+        margin-top: 4px;
+        padding: 4px;
+    }
+}
+
+@media (max-height: 800px) and (min-width: 1051px) {
+    .view {
+        min-height: calc(100vh - 80px);
+        padding-bottom: 18px;
+        gap: 10px;
+    }
+
+    .panel__header p {
+        font-size: 17px;
+        margin-top: 0;
+    }
+
+    .page .panel__header h2 {
+        font-size: 25px;
+    }
+
+    .page h3 {
+        font-size: 18px;
+        margin-bottom: 6px;
+    }
+
+    .header {
+        height: 80px;
+    }
+
+    .header__logo {
+        width: 200px;
+    }
+
+    .script-says svg {
+        width: 84px;
+    }
+
+    .script-says p {
+        min-height: 60px;
+        font-size: 19px;
+    }
+
+    .panel {
+        padding: 16px 22px;
+    }
+
+    .numbers {
+        margin: 12px 0 14px;
+    }
+
+    .numbers b {
+        font-size: 28px;
+    }
+
+    .bar-list {
+        margin: 6px 0 10px !important;
+    }
+
+    .bar-list li {
+        min-height: 28px;
+    }
+
+    .button-row {
+        margin-top: 10px;
+    }
+
+    .page .tip {
+        padding: 6px 10px;
+    }
+
+    .view .script-says svg {
+        width: 66px;
+    }
+
+    .view .script-says p {
+        min-height: 48px;
+        padding: 6px 20px;
+    }
+
+    .page .error {
+        min-height: 22px;
+        padding-top: 2px;
+        font-size: 15px;
+    }
+
+    .numbers.numbers--four {
+        gap: 8px 14px;
+        margin: 8px 0 10px;
+    }
+
+    .numbers div {
+        padding-top: 4px;
+    }
+
+    .page .numbers {
+        margin: 8px 0 10px;
+    }
+
+    .panel.question,
+    .panel.student__summary,
+    .panel.student__details {
+        padding: 14px 22px;
+    }
+
+    .page .panel__header--split .button {
+        min-height: 40px;
+        font-size: 16px;
+    }
+
+    .panel.plan__page .plan__class-note {
+        margin-top: 8px !important;
+        padding: 7px 12px;
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 1301px) {
+    .panel.plan__page .plan__class-note {
+        margin-top: 9px !important;
+        padding: 8px 14px;
+    }
+
+    .page .tabs button {
+        padding: 0 14px;
+    }
+}
+
+@media (min-width: 1051px) {
+    .page .tabs button,
+    .header__label,
+    .button--logout {
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 1300px) {
+    .view {
+        padding: 0 24px 24px;
+    }
+
+    .bar-list li {
+        grid-template-columns: 165px minmax(0, 1fr) 74px;
+    }
+
+    .panel {
+        padding: 20px 22px;
+    }
+
+    .page .toggle button {
+        font-size: 16px;
+        padding: 0 2px;
+    }
+
+    .header__actions .header__label {
+        display: none;
+    }
+
+    .page .tabs button {
+        padding: 0 14px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 1050px) {
+    .header {
+        flex-wrap: wrap;
+    }
+
+    .tabs {
+        order: 3;
+        width: 100%;
+        margin: 0;
+    }
+
+    .page .tabs button {
+        flex: 1;
+        padding: 0 4px;
+        font-size: 17px;
+    }
+
+    .view {
+        padding: 0 14px 28px;
+    }
+
+    .header {
+        height: auto;
+        padding: 16px;
+    }
+
+    .header__logo {
+        width: 170px;
+    }
+
+    .header__label {
+        font-size: 18px;
+    }
+
+    .script-says {
+        order: 0;
+        gap: 18px;
+    }
+
+    .panel {
+        order: 1;
+        scroll-margin-top: 12px;
+    }
+
+    .script-says svg {
+        width: 78px;
+    }
+
+    .script-says p {
+        font-size: 18px;
+        min-height: 72px;
+        padding: 10px 14px;
+    }
+
+    .panel .bar-list {
+        flex: none;
+    }
+
+    .page .tabs button {
+        padding: 0 4px;
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 700px) {
+    .login {
+        padding: 20px 18px;
+    }
+
+    .header__actions .header__label {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .panel {
+        padding: 20px 16px;
+    }
+
+    .bar-list li {
+        grid-template-columns: minmax(0, 1fr) 78px;
+        gap: 4px 12px;
+        padding: 5px 0;
+    }
+
+    .bar-list li span {
+        grid-column: 1/-1;
+    }
+
+    .numbers b {
+        font-size: 28px;
+    }
+
+    .page .button {
+        padding: 0 10px;
+        font-size: 17px;
+    }
+
+    .overlay {
+        padding: 10px;
+    }
+
+    .page .tabs button {
+        font-size: 16px;
+        min-height: 46px;
+    }
+
+    .page .toggle button {
+        font-size: 16px;
+        padding: 0 4px;
+    }
+
+    .tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .panel__header--split {
+        flex-direction: column;
+    }
+
+    .panel__header--split .button-row {
+        width: 100%;
+    }
+
+    .page .panel__header--split .button {
+        flex: 1;
+        justify-content: center;
+        padding: 0 8px;
+        font-size: 16px;
+    }
+
+    .page .tabs button:first-child {
+        grid-column: 1/-1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .page main {
+        animation: switch-on 0.2s steps(5);
+    }
+}
+
+@keyframes switch-on {
+    from {
+        clip-path: inset(25% 0 25% 0);
+    }
+
+    to {
+        clip-path: inset(0);
+    }
+}

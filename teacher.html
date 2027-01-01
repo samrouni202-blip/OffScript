@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OffScript for teachers</title>
+    <link rel="icon" href="images/script-face.svg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap">
+    <link rel="stylesheet" href="css/teacher.css">
+    <link rel="stylesheet" href="css/class-screen.css">
+    <link rel="stylesheet" href="css/assign.css">
+    <link rel="stylesheet" href="css/questions.css">
+    <link rel="stylesheet" href="css/students.css">
+    <link rel="stylesheet" href="css/plans.css">
+    <!-- Order matters: content first, then helpers, then screens. teacher.js starts it all. -->
+    <script src="js/teacher-data.js" defer></script>
+    <script src="js/readings.js" defer></script>
+    <script src="js/lesson-ideas.js" defer></script>
+    <script src="js/words.js" defer></script>
+    <script src="js/school-calendar.js" defer></script>
+    <script src="js/copy-button.js" defer></script>
+    <script src="js/student.js" defer></script>
+    <script src="js/class-maker.js" defer></script>
+    <script src="js/assignment.js" defer></script>
+    <script src="js/base-screen.js" defer></script>
+    <script src="js/popup.js" defer></script>
+    <script src="js/login-screen.js" defer></script>
+    <script src="js/grade-table.js" defer></script>
+    <script src="js/class-screen.js" defer></script>
+    <script src="js/question-screen.js" defer></script>
+    <script src="js/projector.js" defer></script>
+    <script src="js/plan-screen.js" defer></script>
+    <script src="js/assign-screen.js" defer></script>
+    <script src="js/work-screen.js" defer></script>
+    <script src="js/student-screen.js" defer></script>
+    <script src="js/teacher.js" defer></script>
+</head>
+<body>
+<div class="page">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <symbol id="script" viewBox="0 0 160 126">
+            <path d="M58 108H102V116H122V124H38V116H58Z" fill="#a9b0bd"></path>
+            <path d="M4 2H156V108H4Z" fill="#e9ecf7" stroke="#000" stroke-width="5"></path>
+            <path d="M14 12H146V96H14Z" fill="#0a1f8f"></path>
+            <path fill="#7cff9b" shape-rendering="crispEdges" d="M42 28h24v7H42zM94 28h24v7H94zM42 49h7v7h-7zM49 56h7v7h-7zM56 63h48v7H56zM104 56h7v7h-7zM111 49h7v7h-7z"></path>
+        </symbol>
+        <symbol id="face-okay" viewBox="0 0 120 104"><path fill="#7cff9b" shape-rendering="crispEdges" d="M34 28h14v7H34zM72 28h14v7H72zM36 48h7v6h-7zM43 54h34v6H43zM77 48h7v6h-7z"></path></symbol>
+        <symbol id="face-great" viewBox="0 0 120 104"><path fill="#7cff9b" shape-rendering="crispEdges" d="M36 24h10v14H36zM74 24h10v14H74zM36 46h48v7H36zM42 53h36v7H42z"></path></symbol>
+        <symbol id="face-stuck" viewBox="0 0 120 104"><path fill="#7cff9b" shape-rendering="crispEdges" d="M36 26h10v10H36zM74 26h10v10H74zM43 50h34v6H43zM36 56h7v6h-7zM77 56h7v6h-7z"></path></symbol>
+        <symbol id="check" viewBox="0 0 12 12"><path d="M1.5 6.5L4.7 9.7L10.7 2.5" fill="none" stroke="#000" stroke-width="2.4"></path></symbol>
+    </svg>
+
+    <header class="header">
+        <h1 class="header__logo" aria-label="OffScript">
+            <svg viewBox="0 0 880 250" aria-hidden="true" font-family="'Rubik Mono One','Arial Black',sans-serif">
+                <defs>
+                    <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#ff2e63"></stop>
+                        <stop offset=".28" stop-color="#ff9a1f"></stop>
+                        <stop offset=".5" stop-color="#ffe600"></stop>
+                        <stop offset=".74" stop-color="#4be06a"></stop>
+                        <stop offset="1" stop-color="#4fc3ff"></stop>
+                    </linearGradient>
+                </defs>
+                <g transform="skewY(-5) translate(0 62)" font-size="122">
+                    <g fill="#0a1f8f">
+                        <text x="28" y="164" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+                        <text x="25" y="160" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+                        <text x="22" y="156" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+                        <text x="19" y="152" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+                        <text x="16" y="148" textLength="826" lengthAdjust="spacingAndGlyphs">OffScript</text>
+                    </g>
+                    <text x="12" y="144" textLength="826" lengthAdjust="spacingAndGlyphs" fill="url(#rainbow)" stroke="#fff" stroke-width="3">OffScript</text>
+                </g>
+            </svg>
+        </h1>
+        <nav class="tabs" aria-label="Teacher pages" hidden>
+            <button type="button" data-view="class">My class</button>
+            <button type="button" data-view="questions">Tricky questions</button>
+            <button type="button" data-view="plans">Lesson plans</button>
+            <button type="button" data-view="assign">Assign</button>
+            <button type="button" data-view="work">Assigned</button>
+        </nav>
+        <div class="header__actions">
+            <span class="header__label">Teacher demo</span>
+            <button type="button" class="button button--logout" hidden>Log out</button>
+        </div>
+    </header>
+
+    <!-- Log in -->
+    <main class="view view--login" data-name="login">
+        <div class="script-says">
+            <svg viewBox="0 0 160 126" aria-hidden="true"><use href="#script"></use></svg>
+            <p aria-live="polite"></p>
+        </div>
+        <form class="panel login" novalidate>
+            <h2>Teacher log in</h2>
+            <button type="button" class="button button--main judge-button">
+                <b>Judges, click here</b>
+                <span>It fills this in for you.</span>
+            </button>
+            <div class="toggle" role="group" aria-label="Log in or make an account">
+                <button type="button" data-mode="returning" aria-pressed="true">Log in</button>
+                <button type="button" data-mode="new" aria-pressed="false">I'm new</button>
+            </div>
+            <div data-only="new" hidden>
+                <label for="teacher-name">What students call you</label>
+                <input id="teacher-name" name="teacherName" type="text" maxlength="30" autocomplete="off" placeholder="Ms. Rivera">
+            </div>
+            <label for="teacher-email">School email</label>
+            <input id="teacher-email" name="email" type="email" maxlength="80" autocomplete="off">
+            <label for="teacher-password" data-text="password">Password</label>
+            <input id="teacher-password" name="password" type="password" autocomplete="off">
+            <p class="error" role="alert"></p>
+            <button type="submit" class="button button--main login__submit">Log in</button>
+            <a class="login__student-link" href="index.html">I'm a student</a>
+        </form>
+    </main>
+
+    <!-- The class: desks or grades, with stats beside them -->
+    <main class="room" data-name="class" hidden>
+        <div class="room__left">
+            <div class="script-says">
+                <svg viewBox="0 0 160 126" aria-hidden="true"><use href="#script"></use></svg>
+                <p aria-live="polite"></p>
+            </div>
+            <div class="class-views" data-when="class" hidden>
+                <div class="toggle" role="group" aria-label="Desks or grades">
+                    <button type="button" data-layout="desks">Desks</button>
+                    <button type="button" data-layout="grades">Grades</button>
+                </div>
+                <button type="button" class="button" data-action="copy-grades">Copy for a spreadsheet</button>
+                <button type="button" class="button" data-action="make-groups">Make groups</button>
+            </div>
+            <div class="grades" hidden>
+                <div class="grades__scroll"></div>
+            </div>
+            <ul class="desks" aria-label="Student desks"></ul>
+        </div>
+
+        <section class="panel" aria-label="Class stats">
+            <div class="start">
+                <h2>See how a class is doing</h2>
+                <p>Press the button and 24 pretend students sit down. You see who needs help, what fooled them and what to do about it.</p>
+                <button type="button" class="button button--main" data-action="make-class">Make a class</button>
+                <p class="start__note">Everyone here is made up.</p>
+            </div>
+
+            <div class="class-header" data-when="class" hidden>
+                <div>
+                    <h2 data-text="title"></h2>
+                    <p data-text="subtitle"></p>
+                </div>
+                <button type="button" class="button" data-when="overview" data-action="make-class">New class</button>
+            </div>
+            <div class="numbers" data-when="class" hidden></div>
+            <div class="toggle" role="group" aria-label="Pick a stat" data-when="overview" hidden>
+                <button type="button" data-chart="finished">Who finished</button>
+                <button type="button" data-chart="caught">Caught SCRIPT</button>
+                <button type="button" data-chart="quiz">Quiz scores</button>
+            </div>
+            <ul class="bar-list" data-when="class" hidden></ul>
+            <div class="todo" data-when="overview" hidden>
+                <h3>Do this first</h3>
+                <ul></ul>
+            </div>
+            <p class="tip" data-when="student" hidden></p>
+            <div class="button-row" data-when="student" hidden>
+                <button type="button" class="button button--main" data-action="full-stats">Full stats</button>
+                <button type="button" class="button" data-action="assign-student">Assign work</button>
+                <button type="button" class="button" data-action="back">Back</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pick work and assign it -->
+    <main class="view" data-name="assign" hidden>
+        <div class="script-says">
+            <svg viewBox="0 0 160 126" aria-hidden="true"><use href="#script"></use></svg>
+            <p aria-live="polite"></p>
+        </div>
+        <div class="assign">
+            <div class="module-list" role="group" aria-label="Modules"></div>
+            <section class="panel assign__panel">
+                <div class="panel__header panel__header--split">
+                    <div>
+                        <h2 data-text="module"></h2>
+                        <p data-text="about"></p>
+                    </div>
+                    <div class="button-row" data-when="open">
+                        <button type="button" class="button" data-action="plan">Plan a class</button>
+                        <a class="button" href="module-1.html">See it as a student</a>
+                    </div>
+                </div>
+                <p class="tip" data-when="soon" hidden>This module is coming soon. You can assign it once it opens.</p>
+                <div class="assign__columns" data-when="open">
+                    <div>
+                        <h3>Pick what to assign</h3>
+                        <div class="parts" role="group" aria-label="Lessons and readings">
+                            <div class="parts__row parts__row--header" aria-hidden="true">
+                                <span></span>
+                                <b>Reading</b>
+                                <b>Lesson</b>
+                            </div>
+                            <div class="parts__lessons"></div>
+                        </div>
+                        <div class="parts__extras"></div>
+                    </div>
+                    <div>
+                        <h3>Who gets it</h3>
+                        <div class="choices"></div>
+                        <div class="due-dates">
+                            <label data-due="readings">Readings due<input type="date" name="readingsDue"></label>
+                            <label data-due="rest"><span data-text="rest-label"></span><input type="date" name="restDue"></label>
+                        </div>
+                        <label class="note-field">
+                            <span data-text="note-label"></span>
+                            <input class="note-field__input" type="text" maxlength="90" placeholder="Not required" autocomplete="off">
+                        </label>
+                        <p class="error" aria-live="polite"></p>
+                        <button type="button" class="button button--main assign__submit" data-action="assign"></button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Quiz questions the class missed most -->
+    <main class="view" data-name="questions" hidden>
+        <div class="script-says">
+            <svg viewBox="0 0 160 126" aria-hidden="true"><use href="#script"></use></svg>
+            <p aria-live="polite"></p>
+        </div>
+        <div class="empty-state">
+            <h2>Not enough quizzes yet</h2>
+            <p>Once a few students finish a module, the questions they missed show up here.</p>
+        </div>
+        <div class="questions" hidden>
+            <div class="question-list" role="group" aria-label="Most missed questions">
+                <h2>Most missed</h2>
+            </div>
+            <section class="panel question">
+                <h2 data-text="question"></h2>
+                <p data-text="summary"></p>
+                <ul class="answer-stats"></ul>
+                <div class="question__talk">
+                    <div>
+                        <h3>Why</h3>
+                        <p data-text="why"></p>
+                    </div>
+                    <div>
+                        <h3>Ask the class</h3>
+                        <p data-text="ask"></p>
+                    </div>
+                </div>
+                <div class="button-row">
+                    <button type="button" class="button button--main" data-action="project">Show it on the big screen</button>
+                    <button type="button" class="button" data-action="assign-module"></button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Lesson plans -->
+    <main class="view" data-name="plans" hidden>
+        <div class="script-says">
+            <svg viewBox="0 0 160 126" aria-hidden="true"><use href="#script"></use></svg>
+            <p aria-live="polite"></p>
+        </div>
+        <div class="plan">
+            <section class="panel plan__options" aria-label="About your class">
+                <h3>Which module?</h3>
+                <div class="choices" role="group" aria-label="Which module?" data-option="module"></div>
+                <h3>How many minutes?</h3>
+                <div class="toggle" role="group" aria-label="How many minutes?" data-option="length"></div>
+                <h3>What is this class for?</h3>
+                <div class="choices" role="group" aria-label="What is this class for?" data-option="goal"></div>
+                <h3>Computers</h3>
+                <div class="toggle" role="group" aria-label="Computers" data-option="computers"></div>
+            </section>
+            <section class="panel plan__page">
+                <div class="panel__header panel__header--split">
+                    <div>
+                        <h2 data-text="title"></h2>
+                        <p data-text="goal"></p>
+                    </div>
+                    <div class="button-row">
+                        <button type="button" class="button button--main" data-action="copy">Copy the plan</button>
+                        <button type="button" class="button" data-action="assign">Assign this work</button>
+                    </div>
+                </div>
+                <p class="tip plan__class-note"></p>
+                <div class="toggle plan__tabs" role="group" aria-label="The plan or extra help" data-option="tab"></div>
+                <div class="plan__steps" data-tab="plan"></div>
+                <div class="plan__steps" data-tab="help" hidden></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Everything that has been assigned -->
+    <main class="view" data-name="work" hidden>
+        <div class="script-says">
+            <svg viewBox="0 0 160 126" aria-hidden="true"><use href="#script"></use></svg>
+            <p aria-live="polite"></p>
+        </div>
+        <div class="undo-bar" role="status" hidden>
+            <span></span>
+            <button type="button" class="button" data-action="undo">Undo</button>
+        </div>
+        <div class="empty-state">
+            <h2>Nothing is assigned yet</h2>
+            <p>Pick a module, choose the parts you want, and set the due dates.</p>
+            <button type="button" class="button button--main" data-view="assign">Pick a module</button>
+        </div>
+        <div class="work-list"></div>
+        <div class="skip-bar" hidden>
+            <p>This is a demo, so you do not have to wait.</p>
+            <button type="button" class="button button--main" data-action="skip">Skip to the due dates</button>
+        </div>
+    </main>
+
+    <!-- One student -->
+    <main class="view" data-name="student" hidden>
+        <div class="student-bar">
+            <div class="script-says">
+                <svg viewBox="0 0 160 126" aria-hidden="true"><use href="#script"></use></svg>
+                <p aria-live="polite"></p>
+            </div>
+            <div class="button-row">
+                <button type="button" class="button" data-action="back">Back to class</button>
+                <button type="button" class="button" data-action="previous" aria-label="Student before">Previous</button>
+                <button type="button" class="button" data-action="next" aria-label="Next student">Next</button>
+            </div>
+        </div>
+        <div class="student">
+            <section class="panel student__summary">
+                <h2 class="student__name" tabindex="-1"></h2>
+                <p data-text="about"></p>
+                <div class="numbers numbers--four"></div>
+                <div class="tip student__next">
+                    <b data-text="next-title"></b>
+                    <span data-text="next-text"></span>
+                    <button type="button" class="button button--main" data-action="assign-lesson">Assign that lesson</button>
+                </div>
+                <div class="student__actions">
+                    <button type="button" class="button button--main" data-action="assign"></button>
+                    <button type="button" class="button" data-action="report">Report for home</button>
+                </div>
+            </section>
+            <section class="panel student__details">
+                <div class="toggle" role="group" aria-label="Pick what to see">
+                    <button type="button" data-tab="scores">Scores</button>
+                    <button type="button" data-tab="work">Assigned</button>
+                </div>
+                <p class="student__hint"></p>
+                <div class="student-scores"></div>
+                <div class="student-work" hidden></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- One question, full screen, for the whole class -->
+    <div class="projector" role="dialog" aria-modal="true" aria-label="Question for the class" hidden>
+        <div class="projector__header">
+            <p class="projector__status"></p>
+            <button type="button" class="button projector__close">Close</button>
+        </div>
+        <h2></h2>
+        <div class="projector__choices"></div>
+        <div class="projector__footer">
+            <svg viewBox="0 0 160 126" aria-hidden="true"><use href="#script"></use></svg>
+            <div aria-live="polite">
+                <h3></h3>
+                <p class="projector__line"></p>
+                <p class="projector__talk"><b>Talk about it:</b> <span></span></p>
+            </div>
+            <button type="button" class="button button--main projector__next"></button>
+        </div>
+    </div>
+
+    <!-- Popup: pick students, read a reading, groups, or a report for home -->
+    <div class="overlay" hidden>
+        <section class="panel overlay__panel" role="dialog" aria-modal="true">
+            <div class="overlay__header">
+                <h2></h2>
+                <button type="button" class="button overlay__close"></button>
+            </div>
+            <p class="overlay__text"></p>
+            <div class="overlay__body"></div>
+        </section>
+    </div>
+</div>
+</body>
+</html>

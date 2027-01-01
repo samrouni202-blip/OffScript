@@ -1,0 +1,541 @@
+.assign {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 28px;
+}
+
+/* Module picker */
+.module-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.page .module-list button {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-content: center;
+    gap: 0 10px;
+    min-height: 58px;
+    padding: 6px 16px;
+    border: 4px solid #000;
+    background: #fff;
+    text-align: left;
+    font-size: 19px;
+    line-height: 1.2;
+}
+
+.module-list span {
+    font-weight: 700;
+}
+
+.module-list em {
+    grid-column: 2;
+    font-style: normal;
+    font-size: 16px;
+}
+
+.page .module-list button:hover {
+    background: #fff3a6;
+}
+
+.page .module-list button.module-list__item--soon {
+    background: #a9b4c2;
+}
+
+.page .module-list button.module-list__item--assigned {
+    background: #a8f0b6;
+}
+
+.page .module-list button[aria-pressed="true"] {
+    background: var(--yellow);
+}
+
+.assign__columns {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 36px;
+    margin-top: 18px;
+}
+
+.assign__panel > .tip {
+    margin-top: 20px !important;
+}
+
+.page .checkbox {
+    width: 38px;
+    height: 38px;
+    border: 3px solid #000;
+    background: #fff;
+    padding: 4px;
+}
+
+.choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.page .choices button {
+    min-height: 48px;
+    padding: 6px 14px;
+    border: 3px solid #000;
+    background: #fff;
+    text-align: left;
+    font-size: 17px;
+    line-height: 1.2;
+}
+
+.page .choices button[aria-pressed="true"] {
+    background: #c9e6ff;
+    font-weight: 700;
+}
+
+.page .choices button[aria-disabled="true"] {
+    background: #e3e6ea;
+    color: #59626e;
+    cursor: default;
+}
+
+.due-dates {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.due-dates label {
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.due-dates input {
+    display: block;
+    width: 100%;
+    height: 50px;
+    margin-top: 5px;
+    padding: 0 12px;
+    border: 3px solid #000;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    font: 400 18px Tahoma, Verdana, sans-serif;
+}
+
+.page .assign__submit {
+    width: 100%;
+    min-height: 62px;
+    font-size: 21px;
+}
+
+.work-list {
+    display: grid;
+    gap: 18px;
+}
+
+/* One assignment */
+.work {
+    padding: 18px 26px;
+}
+
+.work__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 12px;
+}
+
+.work__header p {
+    margin-top: 3px;
+}
+
+.work__header .button-row {
+    margin: 0;
+}
+
+.page .work__header h2 {
+    font-size: 26px;
+}
+
+.work__row {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr) 150px;
+    gap: 4px 20px;
+    align-items: center;
+    padding: 9px 0;
+    border-top: 2px solid #c9cfd9;
+}
+
+.work__row b,
+.work__row span {
+    display: block;
+}
+
+.work__row em {
+    font-style: normal;
+    font-weight: 700;
+    text-align: right;
+}
+
+.work__row p {
+    grid-column: 1/-1;
+    font-size: 17px;
+}
+
+.skip-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    color: #fff;
+}
+
+.page .skip-bar .button {
+    color: #000;
+}
+
+/* Readings and lessons to assign */
+.parts {
+    border-top: 3px solid #000;
+}
+
+.parts__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 76px 76px;
+    gap: 10px;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 2px solid #c9cfd9;
+}
+
+.parts__row b {
+    display: block;
+    font-size: 19px;
+    line-height: 1.25;
+}
+
+.parts__row--header {
+    padding: 6px 0;
+}
+
+.page .parts__row--header b {
+    font-size: 17px;
+    text-align: center;
+}
+
+.parts__row .checkbox {
+    justify-self: center;
+    width: 44px;
+    height: 44px;
+}
+
+.page .checkbox[aria-checked="true"] {
+    background: #a8f0b6;
+}
+
+.page .text-link {
+    min-height: 30px;
+    color: var(--blue);
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.parts__extras {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.page .extra-part {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    min-height: 74px;
+    padding: 8px 12px;
+    border: 3px solid #000;
+    background: #fff;
+    text-align: left;
+    font-size: 17px;
+    line-height: 1.25;
+}
+
+.extra-part i {
+    display: block;
+    width: 38px;
+    height: 38px;
+    padding: 4px;
+    border: 3px solid #000;
+    background: #fff;
+}
+
+.extra-part[aria-checked="true"] i {
+    background: #a8f0b6;
+}
+
+.extra-part b {
+    display: block;
+    font-size: 19px;
+}
+
+.page .extra-part:hover {
+    background: #fff3a6;
+}
+
+.due-dates {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    margin-top: 14px;
+}
+
+.due-dates input {
+    font-size: 16px;
+    padding: 0 6px;
+}
+
+.note-field {
+    display: block;
+    margin-top: 12px;
+    font-weight: 700;
+}
+
+.page .note-field__input {
+    display: block;
+    width: 100%;
+    height: 46px;
+    margin-top: 4px;
+    padding: 0 10px;
+    border: 3px solid #000;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    font: 400 18px Tahoma, Verdana, sans-serif;
+}
+
+.page .work__note {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #fff3a6;
+}
+
+.missing {
+    grid-column: 1/-1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+
+.missing > span {
+    margin-right: 4px;
+    font-size: 17px;
+}
+
+.page .missing button {
+    min-height: 34px;
+    padding: 0 12px;
+    border: 2px solid #000;
+    background: #ffd3cc;
+    font-size: 16px;
+}
+
+.page .missing button:hover {
+    background: #fff3a6;
+}
+
+.page .work__reminders .button {
+    flex: none;
+    padding: 0 20px;
+    font-size: 17px;
+}
+
+.page .work__reminders .button--sent {
+    background: #a8f0b6;
+    cursor: default;
+}
+
+.undo-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 12px 10px 22px;
+    border: 4px solid #000;
+    background: #fff3a6;
+    font-size: 19px;
+}
+
+@media (max-height: 800px) and (min-width: 1051px) {
+    .page .module-list button {
+        min-height: 50px;
+        font-size: 17px;
+        padding: 3px 12px;
+    }
+
+    .module-list {
+        gap: 6px;
+    }
+
+    .assign__columns {
+        margin-top: 8px;
+    }
+
+    .page .choices button {
+        min-height: 40px;
+        padding: 3px 12px;
+        font-size: 16px;
+    }
+
+    .choices {
+        gap: 6px;
+    }
+
+    .due-dates {
+        gap: 6px;
+        margin-top: 10px;
+    }
+
+    .due-dates label {
+        font-size: 16px;
+    }
+
+    .due-dates input {
+        height: 42px;
+        margin-top: 2px;
+        font-size: 17px;
+    }
+
+    .page .assign__submit {
+        min-height: 50px;
+        font-size: 19px;
+    }
+
+    .work {
+        padding: 12px 20px;
+    }
+
+    .work-list {
+        gap: 12px;
+    }
+
+    .parts__row {
+        padding: 5px 0;
+    }
+
+    .parts__row b {
+        font-size: 17px;
+    }
+
+    .parts__row--header {
+        padding: 2px 0;
+    }
+
+    .parts__row .checkbox {
+        width: 38px;
+        height: 38px;
+    }
+
+    .page .text-link {
+        min-height: 24px;
+        font-size: 16px;
+    }
+
+    .parts__extras {
+        margin-top: 10px;
+    }
+
+    .page .extra-part {
+        min-height: 58px;
+        padding: 4px 10px;
+        font-size: 16px;
+    }
+
+    .extra-part b {
+        font-size: 17px;
+    }
+
+    .note-field {
+        margin-top: 6px;
+        font-size: 16px;
+    }
+
+    .page .note-field__input {
+        height: 38px;
+        margin-top: 2px;
+    }
+}
+
+@media (max-width: 1300px) {
+    .assign {
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .assign__columns {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 26px;
+    }
+}
+
+@media (max-width: 1050px) {
+    .assign,
+    .assign__columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .assign__panel {
+        scroll-margin-top: 12px;
+    }
+
+    .work__row {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .work__row .meter {
+        grid-column: 1/-1;
+        grid-row: 2;
+    }
+
+    .skip-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .work__header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .work__header .button-row {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .parts__row {
+        grid-template-columns: minmax(0, 1fr) 62px 58px;
+        gap: 6px;
+    }
+
+    .page .parts__row--header b {
+        font-size: 16px;
+    }
+
+    .parts__extras {
+        grid-template-columns: 1fr;
+    }
+
+    .work__reminders {
+        flex-direction: column;
+    }
+
+    .page .work__reminders .button {
+        flex: none;
+        min-height: 50px;
+    }
+}

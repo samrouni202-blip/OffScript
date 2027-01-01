@@ -1,0 +1,583 @@
+.room {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 500px;
+    gap: 36px;
+    max-width: 1440px;
+    min-height: calc(100vh - 104px);
+    margin: 0 auto;
+    padding: 0 36px 32px;
+}
+
+.room__left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.desks {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-content: space-between;
+    gap: 14px 10px;
+    list-style: none;
+}
+
+/* One desk for each student */
+.page .desk {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 8px 4px 6px;
+    border: 3px solid transparent;
+    color: #fff;
+    text-align: center;
+}
+
+.desk svg {
+    width: 88px;
+    margin: 0 auto 6px;
+}
+
+.desk b,
+.desk small {
+    display: block;
+    line-height: 1.25;
+}
+
+.desk b {
+    font-size: 18px;
+}
+
+.desk small {
+    font-size: 16px;
+}
+
+.page .desk:not(.desk--empty):hover {
+    background: rgba(0, 0, 0, 0.22);
+}
+
+.page .desk.desk--picked {
+    background: var(--blue);
+    border-color: #000;
+}
+
+.page .desk.desk--empty {
+    cursor: default;
+}
+
+.desk .desk__glass {
+    fill: var(--blue);
+}
+
+.desk--color-1 .desk__case {
+    fill: #e9ecf7;
+}
+
+.desk--color-2 .desk__case {
+    fill: #ff8a7a;
+}
+
+.desk--color-3 .desk__case {
+    fill: #7ccbff;
+}
+
+.desk--color-4 .desk__case {
+    fill: #ffb347;
+}
+
+.desk--color-5 .desk__case {
+    fill: #a5dd6a;
+}
+
+.desk--color-6 .desk__case {
+    fill: #c3a1ff;
+}
+
+.desk.desk--empty .desk__case {
+    fill: #7e8c95;
+}
+
+.desk.desk--empty .desk__glass {
+    fill: #1c2b30;
+}
+
+.desk__flag {
+    position: absolute;
+    right: 14px;
+    top: 0;
+    width: 32px;
+    height: 32px;
+    border: 3px solid #000;
+    background: #ff5fa8;
+    color: #000;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 26px;
+}
+
+/* Before there is a class */
+.start {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.start h2 {
+    font-size: 40px;
+}
+
+.start p {
+    margin: 16px 0 30px;
+    font-size: 21px;
+}
+
+.start p + p,
+.start .start__note {
+    margin: 22px 0 0;
+    font-size: 17px;
+}
+
+.start .button.button--main {
+    min-height: 84px;
+    font-size: 29px;
+}
+
+.class-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.class-header p {
+    margin-top: 6px;
+}
+
+.page .class-header .button {
+    flex: none;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 16px;
+}
+
+/* What to do first */
+.todo {
+    margin-top: 4px;
+    border-top: 4px solid #000;
+    padding-top: 12px;
+}
+
+.page .todo h3 {
+    margin-bottom: 4px;
+    font-size: 21px;
+}
+
+.todo ul {
+    list-style: none;
+}
+
+.todo li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 70px;
+    padding: 8px 0;
+    border-top: 2px solid #c9cfd9;
+}
+
+.todo li:first-child {
+    border: 0;
+}
+
+.todo b,
+.todo span {
+    display: block;
+}
+
+.todo b {
+    font-size: 18px;
+    line-height: 1.25;
+}
+
+.todo span {
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+.page .todo .button {
+    flex: none;
+    min-height: 46px;
+    padding: 0 14px;
+    font-size: 16px;
+    background: var(--yellow);
+}
+
+.page .todo .button:hover {
+    background: #fff08a;
+}
+
+.todo em {
+    flex: none;
+    font-style: normal;
+    font-weight: 700;
+    padding: 5px 12px;
+    border: 3px solid #000;
+    background: #a8f0b6;
+}
+
+.class-views {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.class-views .toggle {
+    flex: none;
+    width: 250px;
+    background: #fff;
+}
+
+.page .class-views .button {
+    min-height: 52px;
+    margin-left: auto;
+    font-size: 17px;
+}
+
+/* The grade table */
+.grades {
+    flex: 1;
+    position: relative;
+    min-height: 380px;
+    border: 4px solid #000;
+    background: #fff;
+}
+
+.grades__scroll {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+}
+
+.grades table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 18px;
+}
+
+.grades thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 0;
+    background: var(--blue);
+    color: #fff;
+}
+
+.grades th button {
+    width: 100%;
+    min-height: 46px;
+    padding: 4px 12px;
+    text-align: left;
+    font-weight: 700;
+}
+
+.grades thead th + th button {
+    text-align: center;
+}
+
+.page .grades thead button:hover {
+    text-decoration: underline;
+}
+
+.grades thead th[aria-sort="ascending"] button::after {
+    content: " \25B2";
+    font-size: 12px;
+}
+
+.grades thead th[aria-sort="descending"] button::after {
+    content: " \25BC";
+    font-size: 12px;
+}
+
+.grades tbody tr {
+    border-top: 2px solid #c9cfd9;
+}
+
+.grades tbody th button {
+    min-height: 38px;
+}
+
+.page .grades tbody th button:hover {
+    background: #fff3a6;
+}
+
+.grades td {
+    padding: 4px 10px;
+    text-align: center;
+}
+
+.grades .grades__score--low {
+    background: #ffd3cc;
+    font-weight: 700;
+}
+
+.grades .grades__score--none {
+    color: #59626e;
+}
+
+.grades td:last-child {
+    font-weight: 700;
+}
+
+.grades .grades__row--picked {
+    background: var(--yellow);
+}
+
+.page .grades button:focus-visible {
+    outline: 4px solid #1f6bff;
+    outline-offset: -4px;
+    box-shadow: none;
+}
+
+@media (max-height: 800px) and (min-width: 1051px) {
+    .room {
+        min-height: calc(100vh - 80px);
+        padding-bottom: 18px;
+    }
+
+    .room__left {
+        gap: 10px;
+    }
+
+    .desk svg {
+        width: 66px;
+        margin-bottom: 3px;
+    }
+
+    .desks {
+        gap: 4px 8px;
+    }
+
+    .page .desk {
+        padding: 5px 2px 3px;
+    }
+
+    .desk__flag {
+        right: 10px;
+    }
+
+    .todo {
+        padding-top: 6px;
+        margin-top: 0;
+    }
+
+    .page .todo h3 {
+        font-size: 18px;
+        margin-bottom: 0;
+    }
+
+    .todo li {
+        min-height: 52px;
+        padding: 4px 0;
+    }
+
+    .todo b {
+        font-size: 17px;
+    }
+
+    .todo span {
+        font-size: 15px;
+        line-height: 1.2;
+    }
+
+    .page .todo .button {
+        min-height: 38px;
+    }
+
+    .class-header p {
+        margin-top: 2px;
+    }
+
+    .page .class-header h2 {
+        font-size: 25px;
+    }
+
+    .class-views .toggle {
+        width: 210px;
+    }
+
+    .page .class-views .button {
+        min-height: 38px;
+        font-size: 16px;
+    }
+
+    .page .class-views .toggle button {
+        min-height: 34px;
+    }
+
+    .desk svg {
+        width: 58px;
+    }
+
+    .grades table {
+        font-size: 16px;
+    }
+
+    .grades tbody th button {
+        min-height: 32px;
+    }
+
+    .grades {
+        min-height: 300px;
+    }
+}
+
+@media (min-width: 1051px) and (min-height: 801px) {
+    .room__left {
+        gap: 14px;
+    }
+
+    .desk svg {
+        width: 80px;
+        margin-bottom: 3px;
+    }
+
+    .page .desk {
+        padding: 6px 4px 4px;
+    }
+
+    .desks {
+        gap: 6px 10px;
+    }
+}
+
+@media (max-width: 1300px) {
+    .room {
+        grid-template-columns: minmax(0, 1fr) 440px;
+        gap: 24px;
+        padding: 0 24px 24px;
+    }
+}
+
+@media (max-width: 1050px) {
+    .room {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        padding: 0 14px 28px;
+    }
+
+    .room__left {
+        display: contents;
+    }
+
+    .desks {
+        order: 2;
+        flex: none;
+    }
+
+    .class-views,
+    .grades {
+        order: 2;
+    }
+
+    .grades {
+        flex: none;
+        height: 520px;
+    }
+
+    .grades__scroll {
+        inset: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .desks {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px 2px;
+    }
+
+    .desk svg {
+        width: 62px;
+    }
+
+    .desk b {
+        font-size: 16px;
+    }
+
+    .desk__flag {
+        right: 2px;
+    }
+
+    .start h2 {
+        font-size: 32px;
+    }
+
+    .start .button.button--main {
+        font-size: 24px;
+    }
+
+    .page .class-header .button {
+        padding: 0 10px;
+    }
+
+    .todo li {
+        gap: 10px;
+    }
+
+    .class-views {
+        gap: 8px;
+    }
+
+    .class-views .toggle {
+        flex: 1;
+        width: auto;
+    }
+
+    .page .class-views .toggle button {
+        padding: 0 6px;
+        font-size: 16px;
+    }
+
+    .page .class-views .button {
+        padding: 0 10px;
+        font-size: 15px;
+    }
+
+    .grades table {
+        font-size: 16px;
+    }
+
+    .grades th button {
+        padding: 4px 7px;
+    }
+
+    .grades td {
+        padding: 4px;
+    }
+
+    .grades thead th button {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .desk.desk--arriving {
+        animation: sit-down 0.32s steps(4) both;
+    }
+}
+
+@keyframes sit-down {
+    from {
+        opacity: 0;
+        transform: translateY(-26px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}

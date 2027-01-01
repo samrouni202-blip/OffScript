@@ -1,0 +1,450 @@
+.page .rule-box {
+    display: grid;
+    gap: 5px;
+    padding: 9px 13px;
+    border: 3px solid #000;
+    background: #fff3a6;
+}
+
+.page .rule-box p {
+    margin: 0;
+}
+
+.page .rule-box__rule {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 2px 6px;
+    font-size: 17px;
+    line-height: 1.25;
+}
+
+.rule-box__rule b {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #000;
+    background: #fff;
+    font-size: 16px;
+}
+
+.page .rule-box__rule.rule-box__rule--broken {
+    background: #ff9a8a;
+    font-weight: 700;
+    outline: 3px solid #000;
+}
+
+.page .call-box .call-box__who {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.page .playing-card,
+.page .playing-card.playing-card--down {
+    cursor: default;
+    touch-action: auto;
+}
+
+.playing-card.playing-card--hidden {
+    visibility: hidden;
+}
+
+.drag-layer .drag-layer__cards {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.solitaire {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 22px;
+    flex: 1;
+}
+
+.solitaire__table {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    gap: 12px;
+    min-height: 438px;
+    padding: 16px;
+    border: 3px solid #000;
+    background: #0a7a3c;
+}
+
+.solitaire__column {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    contain: size;
+}
+
+.page .solitaire__slot {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 112px;
+    border: 3px dashed rgba(255, 255, 255, 0.55);
+    border-radius: 8px;
+}
+
+.page .solitaire__slot.solitaire__slot--filled {
+    visibility: hidden;
+}
+
+.page .playing-card {
+    position: relative;
+    flex: 0 1 40px;
+    min-height: 14px;
+    width: 100%;
+    overflow: visible;
+    text-align: left;
+    touch-action: none;
+    cursor: grab;
+}
+
+.page .playing-card.playing-card--down {
+    flex-basis: 20px;
+    min-height: 8px;
+    cursor: default;
+}
+
+.page .playing-card:last-child {
+    flex: 0 0 112px;
+}
+
+.playing-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 112px;
+    border: 3px solid #000;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.playing-card.playing-card--down::before {
+    background: var(--blue) repeating-linear-gradient(45deg, #1c38c4 0 6px, transparent 6px 12px);
+    box-shadow: inset 0 0 0 4px #fff;
+}
+
+.playing-card b,
+.playing-card i {
+    position: absolute;
+    font-style: normal;
+    line-height: 1;
+}
+
+.page .playing-card b {
+    left: 10px;
+    top: 8px;
+    font-size: 26px;
+}
+
+.page .playing-card i {
+    left: 38px;
+    top: 7px;
+    font-size: 25px;
+}
+
+.playing-card:last-child i {
+    left: auto;
+    right: 12px;
+    top: 52px;
+    font-size: 46px;
+}
+
+.playing-card.playing-card--red,
+.pile.pile--red {
+    color: #c40018;
+}
+
+.playing-card.playing-card--marked::before {
+    background: #fff08a;
+    box-shadow: 0 0 0 5px var(--yellow);
+}
+
+.playing-card.playing-card--down b,
+.playing-card.playing-card--down i {
+    display: none;
+}
+
+.page .playing-card:focus-visible {
+    outline: 0;
+}
+
+.playing-card:focus-visible::before {
+    outline: 4px solid #1f6bff;
+    outline-offset: 1px;
+}
+
+.solitaire__side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.solitaire__piles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.page .pile {
+    position: relative;
+    height: 104px;
+    border: 3px solid #000;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.pile b {
+    position: absolute;
+    left: 9px;
+    top: 6px;
+    font-size: 25px;
+    line-height: 1;
+}
+
+.pile i {
+    position: absolute;
+    right: 9px;
+    bottom: 8px;
+    font-style: normal;
+    font-size: 38px;
+    line-height: 1;
+}
+
+.page .pile.pile--empty {
+    background: #eaf1fb;
+    border-style: dashed;
+}
+
+.pile.pile--empty i {
+    opacity: 0.35;
+}
+
+.page .pile.pile--marked {
+    background: #fff08a;
+    box-shadow: 0 0 0 5px var(--yellow);
+}
+
+.call-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 3px solid #000;
+    background: #f6f7fa;
+}
+
+.page .call-box p {
+    font-size: 19px;
+    line-height: 1.35;
+}
+
+.call-box.call-box--asking {
+    background: var(--blue);
+    color: var(--screen-green);
+}
+
+.page .call-box.call-box--asking p {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.call-box.call-box--right {
+    background: #e4fbe9;
+}
+
+.call-box.call-box--wrong {
+    background: #ffe9f3;
+}
+
+.call-box__buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.page .call-box__buttons .button {
+    flex: 1;
+    min-height: 52px;
+    padding: 0 10px;
+    color: #000;
+    box-shadow: 0 4px 0 #000;
+}
+
+.page .call-box__buttons .button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.page .call-box__fake {
+    background: #ff9a8a;
+}
+
+.page .call-box.call-box--asking .call-box__who {
+    font-size: 16px;
+}
+
+@media (max-width: 1300px), (max-height: 800px) {
+    .solitaire {
+        gap: 14px;
+    }
+
+    .solitaire__table {
+        min-height: 340px;
+        padding: 10px;
+        gap: 9px;
+    }
+
+    .page .solitaire__slot,
+    .playing-card::before {
+        height: 88px;
+    }
+
+    .page .playing-card:last-child {
+        flex-basis: 88px;
+    }
+
+    .page .playing-card {
+        flex-basis: 32px;
+    }
+
+    .page .playing-card.playing-card--down {
+        flex-basis: 14px;
+    }
+
+    .page .playing-card b {
+        font-size: 21px;
+        top: 6px;
+    }
+
+    .page .playing-card i {
+        font-size: 20px;
+        top: 6px;
+        left: 32px;
+    }
+
+    .playing-card:last-child i {
+        left: auto;
+        top: 40px;
+        font-size: 36px;
+    }
+
+    .solitaire__side {
+        gap: 8px;
+    }
+
+    .page .pile {
+        height: 74px;
+    }
+
+    .pile b {
+        font-size: 20px;
+    }
+
+    .pile i {
+        font-size: 28px;
+    }
+
+    .page .rule-box {
+        gap: 1px;
+        padding: 5px 10px;
+    }
+
+    .page .rule-box__rule {
+        font-size: 15px;
+        line-height: 1.2;
+        padding: 1px 4px;
+        gap: 8px;
+    }
+
+    .rule-box__rule b {
+        width: 21px;
+        height: 21px;
+        font-size: 14px;
+    }
+
+    .page .call-box .call-box__who {
+        font-size: 15px;
+    }
+
+    .call-box {
+        padding: 7px 12px;
+        gap: 8px;
+    }
+
+    .page .call-box p {
+        font-size: 16px;
+        line-height: 1.25;
+    }
+
+    .page .call-box.call-box--asking p {
+        font-size: 17px;
+    }
+
+    .page .call-box__buttons .button {
+        min-height: 40px;
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .solitaire {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .solitaire__side {
+        display: contents;
+    }
+
+    .solitaire__piles {
+        order: -1;
+    }
+
+    .solitaire__table {
+        height: 250px;
+        min-height: 0;
+        gap: 5px;
+        padding: 8px 6px;
+    }
+
+    .rule-box {
+        order: 1;
+    }
+
+    .call-box {
+        order: 2;
+        min-height: 150px;
+        flex: none;
+    }
+
+    .page .playing-card b {
+        left: 6px;
+        font-size: 20px;
+    }
+
+    .page .playing-card i {
+        left: 24px;
+        font-size: 18px;
+    }
+
+    .playing-card:last-child i {
+        left: auto;
+        right: 6px;
+        top: 44px;
+        font-size: 30px;
+    }
+
+    .page .pile {
+        height: 62px;
+    }
+}
