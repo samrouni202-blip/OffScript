@@ -15,7 +15,6 @@ class DeskScreen {
         this.element = document.querySelector('[data-name="home"]');
         this.folders = this.element.querySelector(".folders");
         this.continueButton = this.element.querySelector(".computer__continue");
-        this.line = null;
         this.openFolder = null;
         this.tour = new Tour(this);
     }
@@ -27,7 +26,7 @@ class DeskScreen {
         this.folders.addEventListener("click", (event) => {
             const folder = event.target.closest(".folder");
             if (folder) {
-                this.toggleFolder(Number(folder.dataset.index));
+                this.clickFolder(Number(folder.dataset.index));
             }
         });
         this.render();
@@ -35,7 +34,6 @@ class DeskScreen {
     }
 
     reset() {
-        this.line = null;
         this.openFolder = null;
         this.render();
         this.tour.open();
@@ -46,23 +44,23 @@ class DeskScreen {
             this.app.restart();
             return;
         }
-        const result = this.app.player.finishStep();
-        this.line = this.lineAfter(result);
-        this.app.render();
-        this.app.showResult(result);
+        this.openModule(this.app.player.moduleIndex);
     }
 
-    lineAfter(result) {
-        if (this.app.player.isFinished) {
-            return "That's every module so far. I'm out of tricks.";
-        }
-        if (result.badge !== null) {
-            return `You unlocked ${GameData.MODULES[result.module + 1]}. I've never heard of it.`;
-        }
-        return "I skipped that lesson for you. Here's 20 XP.";
+    openModule(index) {
+        window.location.href = `module-${index + 1}.html`;
     }
 
-    toggleFolder(index) {
+    canOpen(index) {
+        return ["done", "current"].includes(this.app.player.moduleState(index));
+    }
+
+    // The first click shows the module's name. A second click on the same folder opens it.
+    clickFolder(index) {
+        if (this.openFolder === index && this.canOpen(index)) {
+            this.openModule(index);
+            return;
+        }
         this.openFolder = this.openFolder === index ? null : index;
         this.renderFolders();
     }
@@ -80,7 +78,7 @@ class DeskScreen {
 
     renderLine() {
         const usual = DeskScreen.LINES[this.app.player.moduleIndex];
-        this.setText(".speech__line", this.tour.line || this.line || usual);
+        this.setText(".speech__line", this.tour.line || usual);
     }
 
     renderContinue() {
@@ -117,6 +115,7 @@ class DeskScreen {
                     </g>
                     <text x="20" y="84" font-size="50" font-weight="700">${index + 1}</text>
                 </svg>
+                <span class="folder__open" hidden>Open</span>
                 <span class="folder__title" hidden>${name}</span>
             </button>`;
     }
@@ -129,12 +128,15 @@ class DeskScreen {
         this.folders.querySelectorAll(".folder").forEach((folder, index) => {
             const state = player.moduleState(index);
             const isOpen = index === this.openFolder;
+            const isReady = isOpen && this.canOpen(index);
+            const label = `Module ${index + 1}, ${GameData.MODULES[index]}. ${DeskScreen.STATE_TEXT[state]}`;
 
             folder.classList.toggle("folder--current", state === "current");
             folder.classList.toggle("folder--locked", state === "locked" || state === "soon");
             folder.setAttribute("aria-expanded", isOpen);
-            folder.setAttribute("aria-label", `Module ${index + 1}, ${GameData.MODULES[index]}. ${DeskScreen.STATE_TEXT[state]}`);
+            folder.setAttribute("aria-label", isReady ? `${label}. Press again to open` : label);
             folder.querySelector(".folder__title").hidden = !isOpen;
+            folder.querySelector(".folder__open").hidden = !isReady;
             this.folders.classList.toggle(`folders--open-${index + 1}`, isOpen);
         });
 
@@ -143,7 +145,7 @@ class DeskScreen {
         this.setText(".folders__done", doneText);
         if (hasOpen) {
             this.setText(".folders__name", GameData.MODULES[this.openFolder]);
-            this.setText(".folders__state", DeskScreen.STATE_TEXT[player.moduleState(this.openFolder)]);
+            this.setText(".folders__state", this.canOpen(this.openFolder) ? "Press it again to open" : DeskScreen.STATE_TEXT[player.moduleState(this.openFolder)]);
         }
     }
 

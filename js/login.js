@@ -1,6 +1,5 @@
 const overlay = document.querySelector('.login-overlay');
 const form = overlay.querySelector('.login-form');
-const welcome = overlay.querySelector('.welcome');
 const behind = document.querySelectorAll('.page > header, .page > main');
 
 const loginText = {
@@ -55,16 +54,9 @@ function setMode(next) {
   setError('');
 }
 
-function setFace(name) {
-  overlay.querySelector('.login-face').src = `images/script-${name}.svg`;
-}
-
 function openLogin(e) {
   opener = e.currentTarget;
   form.reset();
-  form.hidden = false;
-  welcome.hidden = true;
-  setFace('smile');
   setMode('returning');
   overlay.hidden = false;
   behind.forEach((el) => { el.inert = true; });
@@ -109,21 +101,16 @@ function logIn(e) {
     return;
   }
 
-  const joined = mode === 'new' && form.code.value.trim();
-  setLoginText('.welcome-title', `Hey, ${form.user.value.trim()}!`);
-  setLoginText('.welcome-text', `${joined ? 'You joined your class.' : 'You\'re in.'} Your home screen is ready.`);
-  setLoginText('.login-line', 'You got in? I guessed your password 4,000 times.');
-  setFace('shocked');
-  form.reset();
-  form.hidden = true;
-  welcome.hidden = false;
-  welcome.querySelector('.welcome-title').focus();
+  window.location.href = 'home.html';
 }
 
 document.querySelectorAll('[data-login]').forEach((b) => b.addEventListener('click', openLogin));
 overlay.querySelectorAll('[data-logout]').forEach((b) => b.addEventListener('click', closeLogin));
 form.querySelector('.judge-button').addEventListener('click', fillForJudge);
 form.addEventListener('submit', logIn);
+
+// so the Back button never shows a filled-in login
+window.addEventListener('pagehide', closeLogin);
 
 form.querySelectorAll('[data-mode]').forEach((b) => {
   b.addEventListener('click', () => {

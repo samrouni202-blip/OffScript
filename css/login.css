@@ -128,15 +128,6 @@
   font-weight: 700;
 }
 
-.page .home-link {
-  display: inline-flex;
-  align-items: center;
-  margin-right: 14px;
-  background: var(--yellow);
-  color: #000;
-  text-decoration: none;
-}
-
 .page .hint {
   margin-top: 14px;
   font-size: 17px;
@@ -146,29 +137,6 @@
   margin-top: 14px;
   color: #b00016;
   font-weight: 700;
-}
-
-.login-window h2 {
-  font-size: 38px;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-}
-
-.page .login-window h2 + p {
-  margin-top: 12px;
-  font-size: 21px;
-}
-
-.progress-bar {
-  height: 34px;
-  margin-top: 22px;
-  padding: 5px;
-}
-
-.progress-bar i {
-  display: block;
-  height: 100%;
-  background: repeating-linear-gradient(90deg, var(--blue) 0 16px, transparent 16px 20px);
 }
 
 @media (max-width: 760px) {

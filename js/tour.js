@@ -1,8 +1,8 @@
 // The short "how this works" tour that runs the first time you land on home.
 class Tour {
     static STEPS = [
-        { tip: "Press Continue to do your next lesson or game.", line: "I offered to do it for you. They said no.", target: ".computer__screen" },
-        { tip: "Click a folder to see which module it is.", line: "I sorted them by my favorite numbers.", target: ".folders" },
+        { tip: "Press Continue to open the module you're on.", line: "I offered to do it for you. They said no.", target: ".computer__screen" },
+        { tip: "Click a folder to see its name. Click it again to open it.", line: "I sorted them by my favorite numbers.", target: ".folders" },
         { tip: "Finish modules for badges. Earn XP to rank up.", line: "I gave myself all eight badges.", target: ".badge-tile" },
         { tip: "Spend 200 XP to open a pack of 5 cards.", line: "Everything in there is true. I checked with me.", target: ".pack-tile" },
         { tip: "Your cards are kept here. There are 28 to find.", line: "I found 29.", target: ".card-tile" },
