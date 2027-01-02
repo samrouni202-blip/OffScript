@@ -53,14 +53,14 @@ class GradeTable {
     headingHtml(heading, column) {
         const order = this.isAscending ? "ascending" : "descending";
         const sort = column === this.sortColumn ? order : "none";
-        return `<th scope="col" aria-sort="{column}">${heading}</button></th>`;
+        return `<th scope="col" aria-sort="${sort}"><button type="button" data-sort="${column}">${heading}</button></th>`;
     }
 
     rowHtml(student, index, picked) {
         const scores = GradeTable.HEADINGS.slice(1).map((heading, column) => this.scoreHtml(GradeTable.value(student, column + 1)));
         return `
             <tr class="${index === picked ? "grades__row--picked" : ""}">
-                <th scope="row"><button type="button" data-student="{student.name}</button></th>
+                <th scope="row"><button type="button" data-student="${index}">${student.name}</button></th>
                 ${scores.join("")}
             </tr>`;
     }

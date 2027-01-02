@@ -101,7 +101,7 @@ class DeskScreen {
 
     folderHtml(name, index) {
         return `
-            <button type="button" class="folder folder--{index}">
+            <button type="button" class="folder folder--${index + 1}" data-index="${index}">
                 <svg viewBox="0 0 240 150" aria-hidden="true" shape-rendering="crispEdges">
                     <path class="folder__back" d="M3 3H92V20H237V147H3Z" stroke="#000" stroke-width="4.4"></path>
                     <g class="folder__paper">
@@ -161,7 +161,7 @@ class DeskScreen {
         this.element.querySelector(".pack-tile__price").hidden = player.freePacks > 0;
         this.element.querySelector(".rank-tile .medal").src = CardView.rankImage(player.rank);
         this.element.querySelector(".badge-tile__grid").innerHTML = GameData.BADGES
-            .map((badge, index) => `<img class="badge {CardView.badgeImage(index)}" alt="">`)
+            .map((badge, index) => `<img class="badge ${player.hasBadge(index) ? "" : "badge--locked"}" src="${CardView.badgeImage(index)}" alt="">`)
             .join("");
 
         this.setLabel(".pack-tile", `Open cards: ${player.freePacks > 0 ? `${player.freePacks} free` : "200 XP a pack"}`);

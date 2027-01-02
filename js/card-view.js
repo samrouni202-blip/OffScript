@@ -17,7 +17,7 @@ class CardView {
         const label = isFaceDown ? "Face-down card, click to flip" : `${card.name}, ${rarity.name}. ${card.quote}`;
 
         return `
-            <button type="button" class="{index}" aria-label="${CardView.escape(label)}">
+            <button type="button" class="${classes.join(" ")}" data-index="${index}" aria-label="${CardView.escape(label)}">
                 ${tag ? `<span class="card__tag ${tag === "Extra" ? "card__tag--extra" : ""}">${tag}</span>` : ""}
                 <span class="card__front">
                     <span class="card__top">
@@ -36,7 +36,7 @@ class CardView {
 
     static picture(card) {
         const file = GameData.fileName(card.name);
-        return `<span class="picture picture--module-{file}.svg')"></span>`;
+        return `<span class="picture picture--module-${card.module + 1}" style="background-image: url('images/cards/${file}.svg')"></span>`;
     }
 
     static pack() {

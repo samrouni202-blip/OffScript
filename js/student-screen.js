@@ -110,9 +110,9 @@ class StudentScreen extends BaseScreen {
         const lessons = Readings.MODULES[index].map((reading, lesson) => {
             const right = quiz.right[lesson];
             const total = TeacherData.QUESTIONS_PER_LESSON[lesson];
-            return this.scoreHtml(`Quiz: {right} of ${total}`, right / total < StudentScreen.LOW_SHARE);
+            return this.scoreHtml(`Quiz: ${Words.inSentence(reading.title)}`, right / total, `${right} of ${total}`, right / total < StudentScreen.LOW_SHARE);
         });
-        return this.moduleHeaderHtml(name, `Quiz: {tries}`, [
+        return this.moduleHeaderHtml(name, `Quiz: ${this.student.quizScores[index]} of 10${tries}`, [
             this.scoreHtml("Caught SCRIPT in the games", score / 100, `${score}%`, score < Student.NEEDS_HELP_BELOW),
             ...lessons
         ]);
@@ -121,7 +121,7 @@ class StudentScreen extends BaseScreen {
     moduleHeaderHtml(name, status, rows = []) {
         return `
             <div class="student-scores__module">
-                <div class="student-scores__header"><h3>{status}</span></div>
+                <div class="student-scores__header"><h3>${name}</h3><span>${status}</span></div>
                 ${rows.join("")}
             </div>`;
     }
@@ -135,7 +135,7 @@ class StudentScreen extends BaseScreen {
     }
 
     scoreHtml(label, share, text, isLow) {
-        return `<div class="score-line{label}</span>{text}</em></div>`;
+        return `<div class="score-line${isLow ? " score-line--low" : ""}"><span>${label}</span>${BaseScreen.meterHtml(share * 100)}<em>${text}</em></div>`;
     }
 
     // ---------- assigned work
@@ -156,8 +156,8 @@ class StudentScreen extends BaseScreen {
         const personal = assignment.names.length === 1 ? ` Just for ${this.student.name}.` : "";
         return `
             <div>
-                <div><b>${assignment.moduleName}: {due}${personal}</span></div>
-                <em class="student-work__status--{StudentScreen.STATUS[status]}</em>
+                <div><b>${assignment.moduleName}: ${row.label.toLowerCase()}</b><span>${due}${personal}</span></div>
+                <em class="student-work__status--${status}">${StudentScreen.STATUS[status]}</em>
             </div>`;
     }
 
@@ -190,7 +190,7 @@ class StudentScreen extends BaseScreen {
             const amount = hasFinishedAll ? "every module that is open" : `${modulesDone} of ${TeacherData.OPEN_MODULES} modules`;
             const best = modulesDone > 1 ? `, and did best in ${TeacherData.MODULES[bestModule].name}` : "";
             lines.push(`${name} has finished ${amount}: ${Words.list(names)}.`);
-            lines.push(`So far, ${name} caught {best}. The average quiz score is ${quizAverage} out of 10 on the first try.`);
+            lines.push(`So far, ${name} caught ${caughtPercent}% of SCRIPT's mistakes${best}. The average quiz score is ${quizAverage} out of 10 on the first try.`);
         }
         if (weakestLesson) {
             const { title } = Readings.MODULES[weakestLesson.module][weakestLesson.lesson];

@@ -20,7 +20,7 @@ class Bigfoot {
 
     // Has to run before the table is redrawn, while the card is still in its old spot
     static findStart(move) {
-        const card = move.from === null ? null : find(`[data-card="{move.cardIndex}"]`);
+        const card = move.from === null ? null : find(`[data-card="${move.from}-${move.cardIndex}"]`);
         if (card) {
             return { ...Bigfoot.boxOf(card), card: card.cloneNode(true) };
         }
@@ -88,7 +88,7 @@ class Bigfoot {
     }
 
     place(element, x, y, isFlipped = false) {
-        element.style.transform = `translate(${x}px, {isFlipped ? " scaleX(-1)" : ""}`;
+        element.style.transform = `translate(${x}px, ${y}px)${isFlipped ? " scaleX(-1)" : ""}`;
     }
 
     draw(seconds) {

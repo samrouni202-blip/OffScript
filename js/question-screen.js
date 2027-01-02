@@ -48,7 +48,7 @@ class QuestionScreen extends BaseScreen {
 
     rowHtml({ question, asked, missed }, index) {
         return `
-            <button type="button" data-question="index"aria-pressed="{index === this.selected}">
+            <button type="button" data-question="${index}" aria-pressed="${index === this.selected}">
                 <b>${Math.round((missed / asked) * 100)}%</b>
                 <span>${question.question}</span>
                 <em>${TeacherData.MODULES[question.module].name}</em>
@@ -73,11 +73,9 @@ class QuestionScreen extends BaseScreen {
 
         return `
             <li class="answer-stats__item--${isRight ? "right" : "wrong"}">
-                <div class="answer-stats__text"><b>question.answers[index]</b><em>{Words.students(counts[index])}</em></div>
+                <div class="answer-stats__text"><b>${question.answers[index]}</b><em>${Words.students(counts[index])}</em></div>
                 ${BaseScreen.meterHtml((counts[index] / asked) * 100)}
                 <small>${note}</small>
             </li>`;
     }
 }
-
-

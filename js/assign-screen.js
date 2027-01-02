@@ -179,7 +179,7 @@ class AssignScreen extends BaseScreen {
     pickerHtml(student) {
         const isPicked = this.form.picked.includes(student.name);
         const help = student.needsHelp ? "student-picker__item--help" : "";
-        return `<button type="button" class="{student.name}" aria-pressed="{student.name}</button>`;
+        return `<button type="button" class="${help}" data-action="pick" data-student="${student.name}" aria-pressed="${isPicked}">${student.name}</button>`;
     }
 
     togglePicked(button) {
@@ -209,7 +209,7 @@ class AssignScreen extends BaseScreen {
     readingPartHtml({ title, text, word }) {
         const paragraphs = text.map((paragraph) => `<p>${paragraph}</p>`).join("");
         const meaning = word ? `<p class="reading-text__word"><b>${word.name}:</b> ${word.meaning}</p>` : "";
-        return `<div><h3>{paragraphs}${meaning}</div>`;
+        return `<div><h3>${title}</h3>${paragraphs}${meaning}</div>`;
     }
 
     // ---------- drawing
@@ -276,7 +276,7 @@ class AssignScreen extends BaseScreen {
             status = `${finished} of ${this.app.students.length} finished it`;
         }
         return `
-            <button type="button" class="{index}" aria-pressed="${index === this.module}">
+            <button type="button" class="${classes.join(" ")}" data-module="${index}" aria-pressed="${index === this.module}">
                 <b>${index + 1}</b>
                 <span>${module.name}</span>
                 <em>${status}</em>
@@ -297,15 +297,15 @@ class AssignScreen extends BaseScreen {
 
     checkboxHtml(part, label, lesson) {
         const isOn = this.form[part][lesson];
-        return `<button type="button" class="checkbox" role="checkbox" aria-checked="{label} {part}" data-lesson="{this.checkHtml(isOn)}</button>`;
+        return `<button type="button" class="checkbox" role="checkbox" aria-checked="${isOn}" aria-label="${label} ${lesson + 1}" data-part="${part}" data-lesson="${lesson}">${this.checkHtml(isOn)}</button>`;
     }
 
     extraHtml(part, title, text) {
         const isOn = this.form[part];
         return `
-            <button type="button" class="extra-part" role="checkbox" aria-checked="{part}">
+            <button type="button" class="extra-part" role="checkbox" aria-checked="${isOn}" data-part="${part}">
                 <i>${this.checkHtml(isOn)}</i>
-                <span><b>{text}</span>
+                <span><b>${title}</b>${text}</span>
             </button>`;
     }
 
@@ -317,10 +317,10 @@ class AssignScreen extends BaseScreen {
         const { audience, picked } = this.form;
         const buttons = Object.entries(AssignScreen.AUDIENCES).map(([name, label]) => {
             const count = this.studentsFor(name).length;
-            return `<button type="button" data-audience="{audience === name}" aria-disabled="{label} (${count})</button>`;
+            return `<button type="button" data-audience="${name}" aria-pressed="${audience === name}" aria-disabled="${count === 0}">${label} (${count})</button>`;
         });
         const hasPicked = audience === "pick" && picked.length > 0;
         const label = hasPicked ? `${Words.shortList(picked, 3, 2)} (change)` : "Pick students";
-        return `{audience === "pick"}">${label}</button>`;
+        return `${buttons.join("")}<button type="button" data-audience="pick" aria-pressed="${audience === "pick"}">${label}</button>`;
     }
 }

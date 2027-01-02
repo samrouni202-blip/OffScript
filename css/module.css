@@ -1204,6 +1204,25 @@ body {
   }
 }
 
+@media (max-width: 1300px) {
+  .page .tab {
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 8px;
+    font-size: 15px;
+    line-height: 1.1;
+  }
+
+  .tab svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .script-screen {
+    margin-right: 12px;
+  }
+}
+
 @media (max-width: 1000px) {
   .page {
     padding: 0 12px 20px;

@@ -106,7 +106,7 @@ class CardWall {
         }
 
         return `
-            <button type="button" class="wall-card wall-card--{card.id}" aria-label="${card.name}, ${rarity}">
+            <button type="button" class="wall-card wall-card--${card.rarity}" data-id="${card.id}" aria-label="${card.name}, ${rarity}">
                 ${this.countHtml(card)}
                 ${CardView.picture(card)}
                 <span>${card.name}</span>

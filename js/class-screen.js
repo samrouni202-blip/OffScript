@@ -80,7 +80,7 @@ class ClassScreen extends BaseScreen {
         const index = this.app.picked;
         this.app.picked = null;
         this.render();
-        const button = this.find(`.{index}"]`);
+        const button = this.find(`.${this.layout} [data-student="${index}"]`);
         button.focus({ preventScroll: window.innerWidth > BaseScreen.NARROW });
     }
 
@@ -135,12 +135,12 @@ class ClassScreen extends BaseScreen {
             classes.push("desk--arriving");
         }
         const progress = `${student.modulesDone} of ${TeacherData.OPEN_MODULES}`;
-        const label = `${student.name}, {student.needsHelp ? ", needs help" : ""}`;
+        const label = `${student.name}, ${progress} modules done${student.needsHelp ? ", needs help" : ""}`;
         const delay = this.isArriving ? ` style="animation-delay: ${index * ClassScreen.DESK_DELAY}ms"` : "";
 
         return `
             <li>
-                <button type="button" class="{index}" aria-label="{isPicked}"${delay}>
+                <button type="button" class="${classes.join(" ")}" data-student="${index}" aria-label="${label}" aria-pressed="${isPicked}"${delay}>
                     ${student.needsHelp ? '<span class="desk__flag">!</span>' : ""}
                     ${this.computerHtml(student.face)}
                     <b>${student.name}</b>
@@ -204,7 +204,7 @@ class ClassScreen extends BaseScreen {
         const list = this.find(".bar-list");
         list.setAttribute("aria-label", label);
         list.innerHTML = rows
-            .map((row) => `<li><span>{BaseScreen.meterHtml(row.percent)}<em>${row.text}</em></li>`)
+            .map((row) => `<li><span>${row.name}</span>${BaseScreen.meterHtml(row.percent)}<em>${row.text}</em></li>`)
             .join("");
     }
 
@@ -264,8 +264,8 @@ class ClassScreen extends BaseScreen {
     taskHtml(task, index) {
         const action = task.isDone
             ? "<em>Assigned</em>"
-            : `<button type="button" class="button" data-task="{task.button}: {task.button}</button>`;
-        return `<li><div><b>{task.text}</span></div>${action}</li>`;
+            : `<button type="button" class="button" data-task="${index}" aria-label="${task.button}: ${task.title}">${task.button}</button>`;
+        return `<li><div><b>${task.title}</b><span>${task.text}</span></div>${action}</li>`;
     }
 
     // ---------- one student, in the side panel
@@ -330,6 +330,6 @@ class ClassScreen extends BaseScreen {
     }
 
     groupsHtml(groups) {
-        return groups.map((names, index) => `<div><h3>Group {names.join("\n")}</p></div>`).join("");
+        return groups.map((names, index) => `<div><h3>Group ${index + 1}</h3><p>${names.join("\n")}</p></div>`).join("");
     }
 }

@@ -45,7 +45,7 @@ class WritingActivity {
         const locked = now.done ? "readonly" : "";
         return `
             <div class="prompt-form">
-                <textarea class="prompt-form__input" data-lesson rows="3" maxlength="300" aria-label="Your prompt" placeholder="Type your prompt here" {safe(now.text)}</textarea>
+                <textarea class="prompt-form__input" data-lesson rows="3" maxlength="300" aria-label="Your prompt" placeholder="Type your prompt here" ${locked}>${safe(now.text)}</textarea>
                 <div class="prompt-form__parts">${this.partsHtml(screen)}</div>
             </div>`;
     }
@@ -55,7 +55,7 @@ class WritingActivity {
             const isFound = this.hasPart(need);
             const modifier = isFound ? " prompt-form__part--found" : "";
             const hint = isFound || !need.hint ? "" : `: ${need.hint}`;
-            return `<span class="prompt-form__part{need.name}${hint}</span>`;
+            return `<span class="prompt-form__part${modifier}">${need.name}${hint}</span>`;
         }).join("");
     }
 

@@ -26,14 +26,14 @@ class SpinWheel {
         const from = SpinWheel.pointAt(middle - SpinWheel.SLICE / 2);
         const to = SpinWheel.pointAt(middle + SpinWheel.SLICE / 2);
         return `
-            <path d="M100 100L${from}A94 94 0 0 1 {SpinWheel.COLORS[index]}" stroke="#000" stroke-width="3"></path>
-            <text x="100" y="34" text-anchor="middle" font-size="13" font-weight="700" transform="rotate({label}</text>`;
+            <path d="M100 100L${from}A94 94 0 0 1 ${to}Z" fill="${SpinWheel.COLORS[index]}" stroke="#000" stroke-width="3"></path>
+            <text x="100" y="34" text-anchor="middle" font-size="13" font-weight="700" transform="rotate(${middle} 100 100)">${label}</text>`;
     }
 
     html() {
         return `
             <div class="spin-wheel">
-                <svg viewBox="0 0 200 200" data-wheel="{this.angle}deg)" aria-hidden="true">
+                <svg viewBox="0 0 200 200" data-wheel="${this.name}" style="transform: rotate(${this.angle}deg)" aria-hidden="true">
                     ${this.labels.map((label, index) => this.sliceHtml(label, index)).join("")}
                     <circle cx="100" cy="100" r="13" fill="#fff" stroke="#000" stroke-width="4"></circle>
                 </svg>

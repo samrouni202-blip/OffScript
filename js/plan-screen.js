@@ -147,7 +147,7 @@ class PlanScreen extends BaseScreen {
         const quizNote = work.includes("quiz") ? " Everyone takes the quiz alone, so leave time for two turns." : "";
         return {
             title: "Two to a screen",
-            text: `{quizNote}`
+            text: `${work} One person taps, and the other has to say why first. Trade places halfway through.${quizNote}`
         };
     }
 
@@ -252,7 +252,7 @@ class PlanScreen extends BaseScreen {
 
     renderOption(option, labels) {
         const buttons = labels.map((label, value) => {
-            return `<button type="button" data-value="{value === this.choices[option]}">${label}</button>`;
+            return `<button type="button" data-value="${value}" aria-pressed="${value === this.choices[option]}">${label}</button>`;
         });
         this.fill(`[data-option="${option}"]`, buttons.join(""));
     }
@@ -261,12 +261,12 @@ class PlanScreen extends BaseScreen {
         const button = swap
             ? `<button type="button" class="button" data-swap="${swap}" aria-label="Swap ${title} for another idea">Swap</button>`
             : "";
-        return `<div class="plan-step"><b>{title}</h3><p>{button}</div>`;
+        return `<div class="plan-step"><b>${minutes} min</b><div><h3>${title}</h3><p>${text}</p></div>${button}</div>`;
     }
 
     helpHtml({ title, lines }) {
         const rows = lines.map(({ label, text }) => `<p>${label ? `<b>${label}</b> ` : ""}${text}</p>`);
-        return `<div class="plan-help"><h3>{rows.join("")}</div>`;
+        return `<div class="plan-help"><h3>${title}</h3>${rows.join("")}</div>`;
     }
 
     // Plain text, ready to paste into a document

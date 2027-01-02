@@ -43,7 +43,7 @@ class SecretCard {
     start() {
         this.element.querySelector(".secret__card").innerHTML = CardView.card(SecretCard.CARD);
         this.choices.innerHTML = SecretCard.FACTS
-            .map((fact, index) => `<button type="button" class="viewer__choice" data-index="{fact}</button>`)
+            .map((fact, index) => `<button type="button" class="viewer__choice" data-index="${index}">${fact}</button>`)
             .join("");
 
         this.choices.addEventListener("click", (event) => {

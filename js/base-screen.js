@@ -75,7 +75,7 @@ class BaseScreen {
     }
 
     static numberHtml(value, label) {
-        return `<div><b>{label}</span></div>`;
+        return `<div><b>${value}</b><span>${label}</span></div>`;
     }
 
     static meterHtml(percent) {

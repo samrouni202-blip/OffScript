@@ -100,7 +100,7 @@ class WorkScreen extends BaseScreen {
         const done = assignment.doneCount(row);
         return `
             <div class="work__row">
-                <div><b>{assignment.isPastDue ? "Was due" : "Due"} ${SchoolCalendar.format(row.due)}</span></div>
+                <div><b>${row.label}</b><span>${assignment.isPastDue ? "Was due" : "Due"} ${SchoolCalendar.format(row.due)}</span></div>
                 ${BaseScreen.meterHtml((done / total) * 100)}
                 <em>${total === 1 ? this.oneStudentStatus(assignment, done) : `${done} of ${total} done`}</em>
                 ${total > 1 && assignment.isPastDue ? this.missingHtml(row.late) : ""}
@@ -118,7 +118,7 @@ class WorkScreen extends BaseScreen {
         if (names.length === 0) {
             return "<p>Everyone turned it in.</p>";
         }
-        const buttons = names.map((name) => `<button type="button" data-student="{name}</button>`);
+        const buttons = names.map((name) => `<button type="button" data-student="${name}">${name}</button>`);
         return `<div class="missing"><span>Still missing</span>${buttons.join("")}</div>`;
     }
 
@@ -130,7 +130,7 @@ class WorkScreen extends BaseScreen {
         const remindLabel = names.length === 1 ? `Remind ${names[0]}` : `Remind all ${names.length}`;
         return `
             <div class="button-row work__reminders">
-                <button type="button" class="button {assignment.isReminded ? "Reminder sent" : remindLabel}</button>
+                <button type="button" class="button ${assignment.isReminded ? "button--sent" : "button--main"}" data-action="remind">${assignment.isReminded ? "Reminder sent" : remindLabel}</button>
                 <button type="button" class="button" data-action="more-time">Give ${Assignment.EXTRA_DAYS} more school days</button>
             </div>`;
     }

@@ -79,12 +79,12 @@ class RewardPopup {
         }
         items.push(this.itemHtml(`<span class="reward__xp">+${xp}</span>`, "XP", "You can spend it on packs"));
         if (this.isRankUp) {
-            items.push(this.itemHtml(`<span class="swatch swatch--rank-{GameData.RANKS[rank].color} background`, "It's on now"));
+            items.push(this.itemHtml(`<span class="swatch swatch--rank-${rank}"></span>`, `${GameData.RANKS[rank].color} background`, "It's on now"));
         }
         return items.join("");
     }
 
     itemHtml(picture, title, note) {
-        return `<li>{title}</b><span>${note}</span></li>`;
+        return `<li>${picture}<b>${title}</b><span>${note}</span></li>`;
     }
 }

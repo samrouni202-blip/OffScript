@@ -116,7 +116,7 @@ class Projector {
 
     choiceHtml(answer, position) {
         return `
-            <button type="button" class="{answer}">
+            <button type="button" class="${this.choiceClass(answer)}" data-answer="${answer}">
                 <b>${Projector.LETTERS[position]}</b>
                 <span>${this.question.answers[answer]}</span>
             </button>`;

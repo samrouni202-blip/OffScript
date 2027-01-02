@@ -64,7 +64,7 @@ class StatsScreen {
             <div class="stats-modules__row">
                 <div class="stats-modules__header">
                     <h3>${index + 1}. ${name}</h3>
-                    <a class="button" href="module-{action}: {action}</a>
+                    <a class="button" href="module-${index + 1}.html" aria-label="${action}: ${name}">${action}</a>
                 </div>
                 <div class="stats-modules__scores">
                     <div>

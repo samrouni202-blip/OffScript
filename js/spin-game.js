@@ -368,7 +368,7 @@ class SpinGame {
                 <div class="spin-game__side"><p class="side-label">The job</p>${this.jobWheel.html()}</div>
                 <div class="spin-game__middle">
                     <p class="spin-game__job${hasLanded ? " spin-game__job--landed" : ""}" aria-live="polite">${hasLanded ? this.task() : "Job + problem = ?"}</p>
-                    <button type="button" class="button button-yellow spin-game__button" data-action="${hasLanded ? "write" : "spin"}" {isRolling ? "Spinning" : label}</button>
+                    <button type="button" class="button button-yellow spin-game__button" data-action="${hasLanded ? "write" : "spin"}" ${isRolling ? "disabled" : ""}>${isRolling ? "Spinning" : label}</button>
                 </div>
                 <div class="spin-game__side"><p class="side-label">The problem</p>${this.problemWheel.html()}</div>
             </div>`;
@@ -397,7 +397,7 @@ class SpinGame {
         const send = `<button type="submit" class="button button-yellow">Send it</button>`;
         if (this.isHidden) {
             const modifier = this.isDouble ? " double-button--on" : "";
-            return `{modifier}" data-action="double" aria-pressed="{this.isDouble ? "Double: on" : "Go double?"}</button>`;
+            return `${send}<button type="button" class="button double-button${modifier}" data-action="double" aria-pressed="${this.isDouble}">${this.isDouble ? "Double: on" : "Go double?"}</button>`;
         }
         if (this.isFixing) {
             return send;
@@ -426,7 +426,7 @@ class SpinGame {
     }
 
     checkHtml({ title, text, modifier }) {
-        return `<p class="check-list__item${modifier && ` check-list__item${modifier}`}"><b>{text}</span></p>`;
+        return `<p class="check-list__item${modifier && ` check-list__item${modifier}`}"><b>${title}</b><span>${text}</span></p>`;
     }
 
     hintFor(index, part) {
@@ -488,7 +488,7 @@ class SpinGame {
         const { parts, isPrivate } = this.result;
         const replies = [this.pair.job, this.pair.problem, SpinData.AMOUNT, SpinData.FORMAT];
         const items = parts.map((part, index) => {
-            const text = part.isFound ? replies[index].found : `{this.hintFor(index, part)})`;
+            const text = part.isFound ? replies[index].found : `${this.missedLine(index, part, replies[index])} (${this.hintFor(index, part)})`;
             return this.replyItemHtml(SpinGame.PARTS[index], text, part.isFound);
         });
         if (isPrivate) {

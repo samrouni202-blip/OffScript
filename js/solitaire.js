@@ -315,8 +315,8 @@ class Solitaire {
         }
 
         const label = card.isUp ? SolitaireTable.nameOf(card) : "Face down card";
-        const face = card.isUp ? `<b>{SolitaireTable.SYMBOLS[card.suit]}</i>` : "";
-        return `<div class="{columnIndex}-{label}">${face}</div>`;
+        const face = card.isUp ? `<b>${SolitaireTable.labelOf(card)}</b><i>${SolitaireTable.SYMBOLS[card.suit]}</i>` : "";
+        return `<div class="${classes.join(" ")}" data-card="${columnIndex}-${cardIndex}" role="img" aria-label="${label}">${face}</div>`;
     }
 
     // After a second copy is called out, both copies light up
@@ -346,14 +346,14 @@ class Solitaire {
         }
 
         const label = count ? SolitaireTable.labelOf({ rank: count }) : "";
-        return `<div class="{SolitaireTable.SUITS[suit]} pile, {label}</b><i>${SolitaireTable.SYMBOLS[suit]}</i></div>`;
+        return `<div class="${classes.join(" ")}" role="img" aria-label="${SolitaireTable.SUITS[suit]} pile, ${count || "empty"}"><b>${label}</b><i>${SolitaireTable.SYMBOLS[suit]}</i></div>`;
     }
 
     rulesHtml() {
         const broken = this.result ? ScriptMoves.BROKEN_RULE[this.result.kind] : undefined;
         const rules = SolitaireText.RULES.map((rule, index) => {
             const modifier = index === broken ? " rule-box__rule--broken" : "";
-            return `<p class="rule-box__rule{index + 1}</b><span>${rule}</span></p>`;
+            return `<p class="rule-box__rule${modifier}"><b>${index + 1}</b><span>${rule}</span></p>`;
         });
         return `<div class="rule-box"><p class="side-label">Check every move against these</p>${rules.join("")}</div>`;
     }
@@ -369,7 +369,7 @@ class Solitaire {
     }
 
     callContent() {
-        const button = (action, text, modifier = "") => `<button type="button" class="button {action}">${text}</button>`;
+        const button = (action, text, modifier = "") => `<button type="button" class="button ${modifier}" data-action="${action}">${text}</button>`;
         if (this.move) {
             const buttons = button("fair", "Fair move", "button-yellow") + button("fake", "Made up", "call-box__fake");
             return { modifier: " call-box--asking", who: "SCRIPT says", text: `"${this.addSymbols(this.move.text)}"`, buttons: this.isMoving ? "" : buttons };

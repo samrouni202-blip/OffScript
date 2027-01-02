@@ -77,8 +77,8 @@ class BadgeScreen {
     badgeHtml(badge, index) {
         const lockedClass = this.app.player.hasBadge(index) ? "" : "badge--locked";
         return `
-            <button type="button" class="badges__item" data-index="{index === this.selected}">
-                <img class="badge {CardView.badgeImage(index)}" alt="">
+            <button type="button" class="badges__item" data-index="${index}" aria-pressed="${index === this.selected}">
+                <img class="badge ${lockedClass}" src="${CardView.badgeImage(index)}" alt="">
                 <span>${badge.name}</span>
                 <span class="badges__state">${this.stateText(index)}</span>
             </button>`;
@@ -137,7 +137,7 @@ class BadgeScreen {
         }
 
         return `
-            <button type="button" class="ranks__item {index}">
+            <button type="button" class="ranks__item ${modifier}" data-index="${index}">
                 <img class="medal" src="${CardView.rankImage(index)}" alt="">
                 <span>${rank.name}</span>
                 <span class="ranks__state">${this.rankText(rank, index)}</span>
